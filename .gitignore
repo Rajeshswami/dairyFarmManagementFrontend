@@ -30,3 +30,6 @@ dist-ssr
 
 !.env.production
 public/_redirects
+
+# Local Netlify folder
+.netlify
