@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Alert, Badge, Button, Card, Form, Spinner, Table } from 'react-bootstrap';
+import { Alert, Button, Card, Form, Spinner, Table } from 'react-bootstrap';
 import { useAuth } from '../../context/AuthContext';
 import { getActiveCustomersApi } from '../../api/customers.api';
 import { generateMonthlyBillApi, getMonthlyBillsApi } from '../../api/bills.api';
 import BillGenerateModal from './BillGenerateModal';
 import BillDetailsModal from './BillDetailsModal';
 import { getFarmYear, getFarmMonth } from '../../utils/farmDate';
+import { EmptyState, PageHeader, StatusBadge, SummaryCard } from '../../components/ui';
 
 const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const money = (value) => Number(value || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -102,20 +103,23 @@ export default function Bills() {
     liters: Number(summary.totalMilkLiters || 0),
   };
 
-  return <div className="billing-page interactive-module">
-    <section className="page-hero billing-hero glass-panel">
-      <div className="page-hero-copy">
-        <span className="eyebrow">FARM FINANCE</span>
-        <h1>मासिक बिलिंग <span className="billing-title-en">/ Monthly Billing</span></h1>
-        <p>हर ग्राहक का दूध, बिल और बाकी भुगतान एक ही जगह देखें। <span className="billing-copy-en">Review deliveries, bills, and pending payments.</span></p>
-      </div>
-      <div className="page-hero-period"><span>चुना गया महीना / Selected period</span><strong>{monthName(month)} {year}</strong><small>हर डिलीवरी पर सेव किया गया दूध का भाव लागू है।</small></div>
-    </section>
+  return <div className="billing-page ed-page">
+    <PageHeader
+      kicker="FARM FINANCE"
+      title="मासिक बिलिंग / Monthly Billing"
+      subtitle="हर ग्राहक का दूध, बिल और बाकी भुगतान एक ही जगह देखें। Review deliveries, bills, and pending payments."
+      actions={
+        <div className="ed-period-card">
+          <label>चुना गया महीना / Selected period</label>
+          <strong className="d-block mt-1">{monthName(month)} {year}</strong>
+        </div>
+      }
+    />
 
     {error && <Alert variant="danger" dismissible onClose={() => setError('')}>{Array.isArray(error) ? error.join(', ') : error}</Alert>}
     {notice && <Alert variant="success" dismissible onClose={() => setNotice('')}>{notice}</Alert>}
 
-    <Card className="filter-card mb-4"><Card.Body><div className="billing-toolbar">
+    <Card className="ed-search-panel filter-card"><Card.Body><div className="billing-toolbar">
       <div className="billing-period-fields">
         <Form.Group><Form.Label>महीना / Month</Form.Label><Form.Select value={month} onChange={(event) => setMonth(Number(event.target.value))}>{monthNames.map((name, index) => <option key={name} value={index + 1}>{name}</option>)}</Form.Select></Form.Group>
         <Form.Group><Form.Label>साल / Year</Form.Label><Form.Select value={year} onChange={(event) => setYear(Number(event.target.value))}>{getYears().map((item) => <option key={item} value={item}>{item}</option>)}</Form.Select></Form.Group>
@@ -123,19 +127,24 @@ export default function Bills() {
       <div className="billing-toolbar-actions"><Form.Control aria-label="Search customer" placeholder="नाम या मोबाइल खोजें / Search" value={search} onChange={(event) => setSearch(event.target.value)} /><Button variant="outline-secondary" onClick={() => { setYear(getFarmYear()); setMonth(getFarmMonth()); setSearch(''); setStatusFilter('ALL'); }}>आज का महीना / Current</Button>{canManage && <Button onClick={() => setShowGenerate(true)}>＋ बिल बनाएँ / Generate bill</Button>}</div>
     </div></Card.Body></Card>
 
-    <div className="billing-metric-grid">
-      <MetricCard tone="teal" label="बने हुए बिल / Generated billing" value={`₹${money(totals.billing)}`} note={`${Number(summary.generatedBills || 0)} बिल तैयार / bills finalized`} />
-      <MetricCard tone="gold" label="बिना बिल का अनुमान / Unbilled estimate" value={`₹${money(totals.estimated)}`} note={`${Number(summary.ungeneratedCustomers || 0)} ग्राहकों का बिल बाकी`} />
-      <MetricCard tone="green" label="जमा भुगतान / Collected" value={`₹${money(totals.collected)}`} note="दर्ज किए गए भुगतान" />
-      <MetricCard tone="coral" label="बाकी भुगतान / Pending" value={`₹${money(totals.pending)}`} note="बने हुए बिलों पर बाकी राशि" />
-      <MetricCard tone="purple" label="ग्राहक क्रेडिट / Credit" value={`₹${money(totals.credit)}`} note="ज्यादा जमा राशि सुरक्षित" />
-      <MetricCard tone="teal" label="दूध की मात्रा / Milk delivered" value={`${totals.liters.toFixed(2)} L`} note="दर्ज की गई असली डिलीवरी" />
-    </div>
+    <section className="ed-kpi-grid ed-kpi-grid--6" aria-label="Billing summary">
+      <SummaryCard tone="mint" icon="🧾" label="बने हुए बिल / Generated" value={`₹${money(totals.billing)}`} note={`${Number(summary.generatedBills || 0)} बिल तैयार`} />
+      <SummaryCard tone="yellow" icon="…" label="बिना बिल अनुमान / Unbilled" value={`₹${money(totals.estimated)}`} note={`${Number(summary.ungeneratedCustomers || 0)} ग्राहक बाकी`} />
+      <SummaryCard tone="sky" icon="✓" label="जमा भुगतान / Collected" value={`₹${money(totals.collected)}`} note="दर्ज किए गए भुगतान" />
+      <SummaryCard tone="peach" icon="⏳" label="बाकी भुगतान / Pending" value={`₹${money(totals.pending)}`} note="बने हुए बिलों पर बाकी" />
+      <SummaryCard tone="lavender" icon="₹" label="ग्राहक क्रेडिट / Credit" value={`₹${money(totals.credit)}`} note="अतिरिक्त जमा सुरक्षित" />
+      <SummaryCard tone="green" icon="🥛" label="दूध मात्रा / Milk" value={`${totals.liters.toFixed(2)} L`} note="दर्ज डिलीवरी" />
+    </section>
 
     <div className="billing-section-heading"><div><h2>ग्राहक का हिसाब <span className="billing-heading-en">/ Customer statement</span></h2><p>अनुमानित राशि और बने हुए बिल अलग-अलग दिखाए गए हैं।</p></div><div className="billing-status-filter"><Form.Select aria-label="Filter billing status" value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}><option value="ALL">सभी ग्राहक / All</option><option value="UNBILLED">बिल बनाना बाकी</option><option value="PENDING">भुगतान बाकी</option><option value="PARTIAL">कुछ भुगतान हुआ</option><option value="PAID">पूरा भुगतान</option><option value="NO_DELIVERY">डिलीवरी नहीं</option></Form.Select></div></div>
 
-    <Card className="billing-table-card"><Card.Body className="p-0">
-      {loading ? <div className="state-panel"><Spinner animation="border" /><span>बिलिंग रिकॉर्ड लोड हो रहे हैं…</span></div> : visibleRows.length === 0 ? <div className="state-panel"><div className="empty-state-icon">▤</div><h3>कोई ग्राहक नहीं मिला</h3><p>दूसरा नाम खोजें या फ़िल्टर बदलें।</p></div> : <div className="table-responsive"><Table hover className="billing-table mb-0 align-middle"><thead><tr><th>ग्राहक / Customer</th><th>दूध / Milk</th><th>भाव / लीटर</th><th>बिल / अनुमान</th><th>जमा</th><th>बाकी</th><th>स्थिति / Status</th><th className="text-end">कार्य / Action</th></tr></thead><tbody>
+    <Card className="border-0 shadow-sm billing-table-card"><Card.Body className="p-0">
+      {loading ? (
+        <div className="p-4"><EmptyState icon="🧾" title="बिलिंग रिकॉर्ड लोड हो रहे हैं…" /></div>
+      ) : visibleRows.length === 0 ? (
+        <div className="p-4"><EmptyState icon="▤" title="कोई ग्राहक नहीं मिला" description="दूसरा नाम खोजें या फ़िल्टर बदलें।" /></div>
+      ) : (
+        <div className="table-responsive"><Table hover className="billing-table mb-0 align-middle"><thead><tr><th>ग्राहक / Customer</th><th>दूध / Milk</th><th>भाव / लीटर</th><th>बिल / अनुमान</th><th>जमा</th><th>बाकी</th><th>स्थिति / Status</th><th className="text-end">कार्य / Action</th></tr></thead><tbody>
         {visibleRows.map((row) => <tr key={row.customer?._id || row.billId}>
           <td><div className="customer-cell"><span className="customer-avatar">{(row.customer?.name || '?').trim().charAt(0).toUpperCase()}</span><div><strong>{row.customer?.name || 'Unknown customer'}</strong><small>{row.customer?.mobile || 'No mobile'}</small></div></div></td>
           <td><strong>{Number(row.totalLiters || 0).toFixed(2)} L</strong></td>
@@ -143,10 +152,11 @@ export default function Bills() {
           <td><strong>₹{money(row.totalAmount)}</strong><small className="table-subline">{row.generated ? 'बिल तैयार / Finalized' : row.hasDeliveries ? 'अनुमान · बिल बाकी' : 'डिलीवरी नहीं'}</small></td>
           <td className="money-paid">₹{money(row.paidAmount)}</td>
           <td className={row.pendingAmount > 0 ? 'money-pending' : ''}>₹{money(row.pendingAmount)}{row.creditAmount > 0 && <small className="table-subline">₹{money(row.creditAmount)} credit</small>}</td>
-          <td><StatusBadge status={row.status} /></td>
+          <td><BillingStatusBadge status={row.status} /></td>
           <td className="text-end">{row.generated ? <div className="d-flex justify-content-end gap-2"><Button size="sm" variant="outline-primary" onClick={() => handleView(row)}>View</Button>{canManage && row.hasDeliveries && <Button size="sm" variant="outline-secondary" disabled={generatingCustomerId === row.customer?._id} onClick={() => handleGenerate(row.customer._id)}>{generatingCustomerId === row.customer?._id ? 'अपडेट हो रहा…' : 'बिल अपडेट करें'}</Button>}</div> : row.hasDeliveries && canManage ? <Button size="sm" disabled={generatingCustomerId === row.customer?._id} onClick={() => handleGenerate(row.customer._id)}>{generatingCustomerId === row.customer?._id ? <><Spinner size="sm" className="me-1" />Generating</> : 'बिल बनाएँ'}</Button> : <span className="text-muted small">—</span>}</td>
         </tr>)}
-      </tbody></Table></div>}
+      </tbody></Table></div>
+      )}
     </Card.Body></Card>
     <div className="billing-footnote"><span className="footnote-dot" /> <span>बिल बनने से पहले अनुमानित राशि को देय भुगतान नहीं माना जाता। डिलीवरी बदलने पर बिल दोबारा हिसाब होता है; पुराने भुगतान सुरक्षित रहते हैं और अतिरिक्त राशि ग्राहक क्रेडिट में दिखती है।</span></div>
 
@@ -155,11 +165,13 @@ export default function Bills() {
   </div>;
 }
 
-function MetricCard({ tone, label, value, note }) { return <Card className={`billing-metric billing-metric--${tone}`}><Card.Body><div className="billing-metric-top"><span>{label}</span><span className="metric-dot" /></div><div className="billing-metric-value">{value}</div><small>{note}</small></Card.Body></Card>; }
-function StatusBadge({ status }) {
+function BillingStatusBadge({ status }) {
   const config = {
-    PAID: ['success', 'भुगतान पूरा / Paid'], PARTIAL: ['warning', 'कुछ भुगतान / Partial'], PENDING: ['danger', 'भुगतान बाकी / Pending'],
-    NOT_GENERATED: ['info', 'बिल नहीं बना'], NO_DELIVERY: ['secondary', 'डिलीवरी नहीं'],
-  }[status] || ['secondary', status || 'Unknown'];
-  return <Badge bg={config[0]}>{config[1]}</Badge>;
+    PAID: { tone: 'success', label: 'भुगतान पूरा / Paid' },
+    PARTIAL: { tone: 'warning', label: 'कुछ भुगतान / Partial' },
+    PENDING: { tone: 'danger', label: 'भुगतान बाकी / Pending' },
+    NOT_GENERATED: { tone: 'info', label: 'बिल नहीं बना' },
+    NO_DELIVERY: { tone: 'neutral', label: 'डिलीवरी नहीं' },
+  }[status] || { tone: 'neutral', label: status || 'Unknown' };
+  return <StatusBadge tone={config.tone} label={config.label} />;
 }

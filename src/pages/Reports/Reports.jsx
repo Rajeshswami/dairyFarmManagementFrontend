@@ -1,3 +1,5 @@
+import { PageHeader, SummaryCard as EdSummaryCard } from '../../components/ui';
+import './report-phase5.css';
 import { useEffect, useMemo, useState } from "react";
 import {
   Alert,
@@ -48,17 +50,15 @@ const formatMoney = (value) => `₹${Number(value || 0).toFixed(2)}`;
 
 const formatNumber = (value) => Number(value || 0).toFixed(2);
 
-function SummaryCard({ title, value, subtitle }) {
+function SummaryCard({ title, value, subtitle, tone = 'mint', icon = '📊' }) {
   return (
-    <Card className="h-100 farmer-report-summary-card">
-      <Card.Body>
-        <div className="text-muted small mb-2">{title}</div>
-
-        <div className="fs-4 fw-bold">{value}</div>
-
-        {subtitle && <div className="text-muted small mt-1">{subtitle}</div>}
-      </Card.Body>
-    </Card>
+    <EdSummaryCard
+      tone={tone}
+      icon={icon}
+      label={title}
+      value={value}
+      note={subtitle}
+    />
   );
 }
 
@@ -310,37 +310,14 @@ function Reports() {
 
     return (
       <>
-        <Row className="g-3 mb-4">
-          <Col md={3}>
-            <SummaryCard
-              title="Total Animals"
-              value={summary.totalAnimals || 0}
-            />
-          </Col>
+        <section className="ed-kpi-grid ed-kpi-grid--4" aria-label="Daily production summary">
+          <SummaryCard title="Total Animals" value={summary.totalAnimals || 0} tone="mint" icon="🐄" />
+          <SummaryCard title="Animals Produced" value={summary.animalsProduced || 0} tone="sky" icon="✓" />
+          <SummaryCard title="Morning Milk" value={`${formatNumber(summary.morningLiters)} L`} tone="peach" icon="🌅" />
+          <SummaryCard title="Evening Milk" value={`${formatNumber(summary.eveningLiters)} L`} tone="yellow" icon="🌆" />
+        </section>
 
-          <Col md={3}>
-            <SummaryCard
-              title="Animals Produced"
-              value={summary.animalsProduced || 0}
-            />
-          </Col>
-
-          <Col md={3}>
-            <SummaryCard
-              title="Morning Milk"
-              value={`${formatNumber(summary.morningLiters)} L`}
-            />
-          </Col>
-
-          <Col md={3}>
-            <SummaryCard
-              title="Evening Milk"
-              value={`${formatNumber(summary.eveningLiters)} L`}
-            />
-          </Col>
-        </Row>
-
-        <Card className="farmer-reports-card">
+        <Card className="border-0 shadow-sm">
           <Card.Body>
             <div className="d-flex justify-content-between align-items-center mb-3">
               <div>
@@ -405,28 +382,13 @@ function Reports() {
 
     return (
       <>
-        <Row className="g-3 mb-4">
-          <Col md={4}>
-            <SummaryCard
-              title="Month"
-              value={MONTHS[month - 1]}
-              subtitle={year}
-            />
-          </Col>
+        <section className="ed-kpi-grid ed-kpi-grid--3" aria-label="Monthly production summary">
+          <SummaryCard title="Month" value={MONTHS[month - 1]} subtitle={String(year)} tone="lavender" icon="📅" />
+          <SummaryCard title="Total Production" value={`${formatNumber(report.totalLiters)} L`} tone="mint" icon="🥛" />
+          <SummaryCard title="Animals" value={animals.length} tone="sky" icon="🐄" />
+        </section>
 
-          <Col md={4}>
-            <SummaryCard
-              title="Total Production"
-              value={`${formatNumber(report.totalLiters)} L`}
-            />
-          </Col>
-
-          <Col md={4}>
-            <SummaryCard title="Animals" value={animals.length} />
-          </Col>
-        </Row>
-
-        <Card className="farmer-reports-card">
+        <Card className="border-0 shadow-sm">
           <Card.Body>
             <h5 className="mb-3">Monthly Production by Animal</h5>
 
@@ -482,27 +444,13 @@ function Reports() {
 
     return (
       <>
-        <Row className="g-3 mb-4">
-          <Col md={4}>
-            <SummaryCard title="Customers" value={customers.length} />
-          </Col>
+        <section className="ed-kpi-grid ed-kpi-grid--3" aria-label="Customer consumption summary">
+          <SummaryCard title="Customers" value={customers.length} tone="sky" icon="👥" />
+          <SummaryCard title="Total Milk" value={`${formatNumber(report.totalLiters)} L`} tone="mint" icon="🥛" />
+          <SummaryCard title="Total Amount" value={formatMoney(report.totalAmount)} tone="peach" icon="💰" />
+        </section>
 
-          <Col md={4}>
-            <SummaryCard
-              title="Total Milk"
-              value={`${formatNumber(report.totalLiters)} L`}
-            />
-          </Col>
-
-          <Col md={4}>
-            <SummaryCard
-              title="Total Amount"
-              value={formatMoney(report.totalAmount)}
-            />
-          </Col>
-        </Row>
-
-        <Card className="farmer-reports-card">
+        <Card className="border-0 shadow-sm">
           <Card.Body>
             <h5 className="mb-3">Customer Consumption</h5>
 
@@ -559,37 +507,19 @@ function Reports() {
     const summary = report?.summary || {};
     return (
       <>
-        <Row className="g-3 mb-4">
-          <Col md={3}>
-            <SummaryCard
-              title="Total Billing"
-              value={formatMoney(summary.totalBilling ?? summary.totalBilling)}
-            />
-          </Col>
+        <section className="ed-kpi-grid ed-kpi-grid--4" aria-label="Financial summary">
+          <SummaryCard title="Total Billing" value={formatMoney(summary.totalBilling ?? summary.totalAmount)} tone="sky" icon="📋" />
+          <SummaryCard title="Collected" value={formatMoney(summary.totalCollected ?? summary.totalPaid)} tone="mint" icon="✓" />
+          <SummaryCard title="Pending" value={formatMoney(summary.totalPending)} tone="peach" icon="⏳" />
+          <SummaryCard
+            title="Collection Rate"
+            value={`${(Number(summary.totalBilling ?? summary.totalAmount ?? 0) > 0 ? (Number(summary.totalCollected ?? summary.totalPaid ?? 0) / Number(summary.totalBilling ?? summary.totalAmount ?? 0)) * 100 : 0).toFixed(2)}%`}
+            tone="yellow"
+            icon="📈"
+          />
+        </section>
 
-          <Col md={3}>
-            <SummaryCard
-              title="Collected"
-              value={formatMoney(summary.totalCollected ?? summary.totalPaid)}
-            />
-          </Col>
-
-          <Col md={3}>
-            <SummaryCard
-              title="Pending"
-              value={formatMoney(summary.totalPending)}
-            />
-          </Col>
-
-          <Col md={3}>
-            <SummaryCard
-              title="Collection Rate"
-              value={`${(Number(summary.totalBilling ?? summary.totalAmount ?? 0) > 0 ? (Number(summary.totalCollected ?? summary.totalPaid ?? 0) / Number(summary.totalBilling ?? summary.totalAmount ?? 0)) * 100 : 0).toFixed(2)}%`}
-            />
-          </Col>
-        </Row>
-
-        <Card className="farmer-reports-card">
+        <Card className="border-0 shadow-sm">
           <Card.Body>
             <h5 className="mb-3">Financial Summary</h5>
 
@@ -647,18 +577,18 @@ function Reports() {
     };
     return (
       <>
-        <Row className="g-3 mb-4">
-          <Col md={3}><SummaryCard title="कुल दूध" value={`${formatNumber(summary.totalMilkLiters)} L`} /></Col>
-          <Col md={3}><SummaryCard title="बिल की कुल राशि" value={formatMoney(summary.totalBilling)} subtitle={`${summary.generatedBills || 0} बिल बने`} /></Col>
-          <Col md={3}><SummaryCard title="जमा राशि" value={formatMoney(summary.totalCollected)} /></Col>
-          <Col md={3}><SummaryCard title="बाकी राशि" value={formatMoney(summary.totalPending)} /></Col>
-        </Row>
+        <section className="ed-kpi-grid ed-kpi-grid--4" aria-label="Monthly billing summary">
+          <SummaryCard title="कुल दूध" value={`${formatNumber(summary.totalMilkLiters)} L`} tone="mint" icon="🥛" />
+          <SummaryCard title="बिल की कुल राशि" value={formatMoney(summary.totalBilling)} subtitle={`${summary.generatedBills || 0} बिल बने`} tone="sky" icon="📄" />
+          <SummaryCard title="जमा राशि" value={formatMoney(summary.totalCollected)} tone="green" icon="✓" />
+          <SummaryCard title="बाकी राशि" value={formatMoney(summary.totalPending)} tone="yellow" icon="⏳" />
+        </section>
         {Number(summary.totalEstimatedUnbilled || 0) > 0 && (
           <Alert variant="warning" className="mb-3">
             बिल अभी नहीं बने: अनुमानित राशि {formatMoney(summary.totalEstimatedUnbilled)} · {summary.ungeneratedCustomers || 0} ग्राहक
           </Alert>
         )}
-        <Card className="farmer-reports-card">
+        <Card className="border-0 shadow-sm">
           <Card.Body>
             <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
               <h5 className="mb-0">महीने का बिल और भुगतान</h5>
@@ -737,23 +667,16 @@ function Reports() {
   };
 
   return (
-    <div className="container-fluid farmer-reports-page interactive-module">
-      <section className="farmer-reports-hero glass-panel">
-        <div className="farmer-reports-hero-copy">
-          <span className="farmer-reports-eyebrow">FARM OVERVIEW</span>
-          <h1>Reports & हिसाब-किताब</h1>
-          <p>अपनी डेयरी का दूध उत्पादन, ग्राहक खपत और कमाई एक जगह देखें।</p>
-        </div>
-        <div className="farmer-reports-hero-icon" aria-hidden="true">📊</div>
-      </section>
+    <div className="farmer-reports-page ed-page">
+      <PageHeader
+        kicker="FARM OVERVIEW"
+        title="Reports & हिसाब-किताब"
+        subtitle="अपनी डेयरी का दूध उत्पादन, ग्राहक खपत और कमाई एक जगह देखें।"
+      />
 
-      <section className="farmer-reports-section">
-        <div className="farmer-reports-section-heading">
-          <span className="farmer-reports-step">1</span>
-          <div><h2>रिपोर्ट चुनें</h2><p>आपको किस जानकारी की रिपोर्ट चाहिए?</p></div>
-        </div>
-      <Card className="farmer-reports-card farmer-reports-tabs">
+      <Card className="ed-search-panel farmer-reports-tabs">
         <Card.Body>
+          <p className="farmer-reports-panel-label">रिपोर्ट चुनें · Choose report</p>
           <div className="d-flex flex-wrap gap-2">
             <Button
               className="farmer-report-tab"
@@ -811,15 +734,10 @@ function Reports() {
           </div>
         </Card.Body>
       </Card>
-      </section>
 
-      <section className="farmer-reports-section">
-        <div className="farmer-reports-section-heading">
-          <span className="farmer-reports-step">2</span>
-          <div><h2>समय चुनें</h2><p>दिन या महीने के अनुसार रिपोर्ट देखें।</p></div>
-        </div>
-      <Card className="farmer-reports-card farmer-reports-filters">
+      <Card className="ed-search-panel farmer-reports-filters">
         <Card.Body>
+          <p className="farmer-reports-panel-label">समय चुनें · Date or period</p>
           <Row className="align-items-end g-3">
             {activeReport === "daily-production" ? (
               <Col md={4}>
@@ -886,15 +804,11 @@ function Reports() {
           </Row>
         </Card.Body>
       </Card>
-      </section>
-      <section className="farmer-reports-section farmer-reports-results">
-        <div className="farmer-reports-section-heading">
-          <span className="farmer-reports-step">3</span>
-          <div><h2>रिपोर्ट का नतीजा</h2><p>नीचे जानकारी देखें या अपनी रिपोर्ट डाउनलोड करें।</p></div>
-        </div>
+
       {report && !loading && !error && (
-        <Card className="farmer-reports-card farmer-reports-export mb-4">
+        <Card className="ed-search-panel farmer-reports-export">
           <Card.Body>
+            <p className="farmer-reports-panel-label mb-3">डाउनलोड · Export</p>
             <div className="d-flex justify-content-end gap-2">
               <Button variant="outline-secondary" onClick={handlePrint}>
                 प्रिंट
@@ -911,8 +825,8 @@ function Reports() {
           </Card.Body>
         </Card>
       )}
-      <div className="farmer-reports-output">{renderReport()}</div>
-      </section>
+
+      <div className="farmer-reports-output farmer-reports-results">{renderReport()}</div>
     </div>
   );
 }

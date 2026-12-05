@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Alert, Badge, Button, Card, Col, Form, Row, Spinner } from "react-bootstrap";
+import { Alert, Button, Card, Col, Form, Row, Spinner } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { getActiveCustomersApi, getCustomersApi } from "../../api/customers.api";
 import { getActiveAnimalsApi, getAnimalsApi } from "../../api/animals.api";
@@ -7,6 +7,7 @@ import { getMonthlyBillsApi } from "../../api/bills.api";
 import { createMilkDeliveryApi, getMilkDeliveriesApi } from "../../api/milkDelivery.api";
 import { createMilkProductionApi, getMilkProductionByDateApi } from "../../api/milkProduction.api";
 import { createPaymentApi } from "../../api/payments.api";
+import { EmptyState, PageHeader, StatusBadge } from "../../components/ui";
 import "./voice-assistant.css";
 
 const ROUTES = [
@@ -531,18 +532,19 @@ export default function VoiceAssistant() {
   }, [busy, listening, pendingAction, conversationDraft]);
 
   return (
-    <div className="voice-page interactive-module">
-      <section className="voice-hero glass-panel">
-        <div className="voice-hero-copy">
-          <span className="voice-eyebrow">अपनी डेयरी • VOICE ASSISTANT</span>
-          <h1>बोलकर चलाएँ अपनी डेयरी</h1>
-          <p>हिंदी में बोलें। दूध, डिलीवरी, ग्राहक का बकाया और भुगतान — सब कुछ आसान तरीके से संभालें।</p>
+    <div className="voice-page ed-page">
+      <PageHeader
+        kicker="VOICE ASSISTANT"
+        title="बोलकर चलाएँ अपनी डेयरी"
+        subtitle="हिंदी में बोलें। दूध, डिलीवरी, ग्राहक का बकाया और भुगतान — सब कुछ आसान तरीके से संभालें।"
+        actions={
           <div className="voice-hero-tags">
-            <span>🎙️ हाथों से मुक्त</span><span>🌿 हिंदी में</span><span>🔒 सेव करने से पहले पुष्टि</span>
+            <span className="ed-status ed-status-info">🎙️ हाथों से मुक्त</span>
+            <span className="ed-status ed-status-success">🌿 हिंदी में</span>
+            <span className="ed-status ed-status-warning">🔒 सेव से पहले पुष्टि</span>
           </div>
-        </div>
-        <div className="voice-cow-illustration" aria-hidden="true">🐄</div>
-      </section>
+        }
+      />
 
       <Row className="g-4">
         <Col xl={7}>
@@ -554,7 +556,10 @@ export default function VoiceAssistant() {
                   <h2>आप क्या करना चाहते हैं?</h2>
                   <p>अपनी भाषा में बोलें या कमांड टाइप करें।</p>
                 </div>
-                <Badge bg={supported ? "success" : "warning"}>{supported ? "माइक उपलब्ध" : "टेक्स्ट मोड"}</Badge>
+                <StatusBadge
+                  tone={supported ? "success" : "warning"}
+                  label={supported ? "माइक उपलब्ध" : "टेक्स्ट मोड"}
+                />
               </div>
               <div className="guided-delivery-panel">
                 <div className="guided-delivery-heading">
@@ -673,7 +678,11 @@ export default function VoiceAssistant() {
             <Card.Body>
               <div className="voice-card-heading"><div><span className="voice-kicker">RECENT ACTIVITY</span><h3>हाल की बातचीत</h3></div><span className="voice-history-icon">◷</span></div>
               {history.length === 0 ? (
-                <div className="voice-empty-history"><span>💬</span><p>आपकी कमांड यहाँ दिखेंगी। शुरुआत करने के लिए माइक्रोफ़ोन दबाएँ।</p></div>
+                <EmptyState
+                  icon="💬"
+                  title="अभी कोई बातचीत नहीं"
+                  description="आपकी कमांड यहाँ दिखेंगी। शुरुआत करने के लिए माइक्रोफ़ोन दबाएँ।"
+                />
               ) : history.map((item) => (
                 <div className="voice-history-item" key={item.id}>
                   <span className="voice-history-dot" />

@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
-import { Outlet } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import { Outlet } from 'react-router-dom';
 
-import Sidebar from "../Sidebar/Sidebar";
-import Header from "../Header/Header";
+import Sidebar from '../Sidebar/Sidebar';
+import Header from '../Header/Header';
 
 export default function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -16,35 +16,33 @@ export default function Layout() {
       }
     };
 
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   useEffect(() => {
-    document.body.classList.toggle("sidebar-open", sidebarOpen);
-
+    document.body.classList.toggle('sidebar-open', sidebarOpen);
     return () => {
-      document.body.classList.remove("sidebar-open");
+      document.body.classList.remove('sidebar-open');
     };
   }, [sidebarOpen]);
 
   return (
-    <div className="app-layout interactive-shell">
+    <div className="app-layout dairy-soft-shell">
       <Sidebar isOpen={sidebarOpen} onClose={closeSidebar} />
 
-      {sidebarOpen && (
+      {sidebarOpen ? (
         <button
           type="button"
           className="sidebar-overlay"
           aria-label="Close navigation"
           onClick={closeSidebar}
         />
-      )}
+      ) : null}
 
       <div className="main-area">
         <Header onMenuToggle={() => setSidebarOpen((open) => !open)} />
-
-        <main className="page-content ix-enter">
+        <main className="page-content">
           <Outlet />
         </main>
       </div>

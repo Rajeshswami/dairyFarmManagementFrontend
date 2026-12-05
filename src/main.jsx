@@ -4,11 +4,9 @@ import { BrowserRouter } from 'react-router-dom';
 
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './index.css';
-import './modern-organic-palette.css';
-import './soft-card-dairy-theme.css';
-import './soft-card-pages.css';
 import './login-brand.css';
-import './interactive-theme.css';
+/* Active design system — solid ePathshala pastels + Dribbble motion */
+import './styles/epath-dairy-ui.css';
 
 import App from './App';
 import { AuthProvider } from './context/AuthContext';

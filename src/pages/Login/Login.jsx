@@ -10,7 +10,7 @@ export default function Login() {
   const { login, isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
-  const [mobile, setMobile] = useState('');
+  const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -25,7 +25,7 @@ export default function Login() {
     setLoading(true);
 
     try {
-      await login(mobile, password);
+      await login(identifier, password);
       navigate('/', { replace: true });
     } catch (err) {
       if (err.code === 'API_PROXY_MISSING' || err.code === 'ECONNABORTED') {
@@ -75,14 +75,14 @@ export default function Login() {
           {error && <Alert variant="danger">{error}</Alert>}
 
           <Form className="login-form" onSubmit={handleSubmit}>
-            <Form.Group className="mb-3" controlId="login-mobile">
-              <Form.Label>Mobile number</Form.Label>
+            <Form.Group className="mb-3" controlId="login-identifier">
+              <Form.Label>Email or mobile</Form.Label>
               <Form.Control
-                type="tel"
-                inputMode="numeric"
-                value={mobile}
-                onChange={(event) => setMobile(event.target.value)}
-                placeholder="10-digit mobile number"
+                type="text"
+                inputMode="email"
+                value={identifier}
+                onChange={(event) => setIdentifier(event.target.value)}
+                placeholder="admin@dairy.com or 10-digit mobile"
                 autoComplete="username"
                 required
               />

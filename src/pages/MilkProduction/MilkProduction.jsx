@@ -261,10 +261,10 @@ export default function MilkProduction() {
   };
 
   return (
-    <div className="mp-page interactive-module">
+    <div className="mp-page ed-page">
 
       {/* Header */}
-      <div className="mp-hero glass-panel">
+      <div className="mp-hero">
         <div>
           <h2 className="mb-1">दूध उत्पादन <span>/ Milk Production</span></h2>
 
@@ -367,48 +367,29 @@ export default function MilkProduction() {
       </Card>
 
       {/* Summary */}
-      <div className="row g-3 mb-4">
-
-        <div className="col-md-4">
-          <Card className="mp-summary-card mp-morning">
-            <Card.Body>
-              <div className="text-muted small">🌅 सुबह का दूध / Morning Production
-              </div>
-
-              <div className="fs-3 fw-bold">
-                {summary.morning.toFixed(2)} L
-              </div>
-            </Card.Body>
-          </Card>
-        </div>
-
-        <div className="col-md-4">
-          <Card className="mp-summary-card mp-evening">
-            <Card.Body>
-              <div className="text-muted small">🌇 शाम का दूध / Evening Production
-              </div>
-
-              <div className="fs-3 fw-bold">
-                {summary.evening.toFixed(2)} L
-              </div>
-            </Card.Body>
-          </Card>
-        </div>
-
-        <div className="col-md-4">
-          <Card className="mp-summary-card mp-total">
-            <Card.Body>
-              <div className="text-muted small">🥛 कुल दूध / Total Production
-              </div>
-
-              <div className="fs-3 fw-bold text-success">
-                {summary.total.toFixed(2)} L
-              </div>
-            </Card.Body>
-          </Card>
-        </div>
-
-      </div>
+      <section className="ed-kpi-grid ed-kpi-grid--3 mb-1" aria-label="Milk production summary">
+        <article className="ed-stat-card ed-tone-yellow">
+          <div className="ed-stat-top">
+            <span className="ed-icon-bubble" aria-hidden="true">🌅</span>
+            <span className="ed-stat-label">सुबह का दूध / Morning</span>
+          </div>
+          <strong className="ed-stat-value">{summary.morning.toFixed(2)} L</strong>
+        </article>
+        <article className="ed-stat-card ed-tone-peach">
+          <div className="ed-stat-top">
+            <span className="ed-icon-bubble" aria-hidden="true">🌇</span>
+            <span className="ed-stat-label">शाम का दूध / Evening</span>
+          </div>
+          <strong className="ed-stat-value">{summary.evening.toFixed(2)} L</strong>
+        </article>
+        <article className="ed-stat-card ed-tone-mint">
+          <div className="ed-stat-top">
+            <span className="ed-icon-bubble" aria-hidden="true">🥛</span>
+            <span className="ed-stat-label">कुल दूध / Total</span>
+          </div>
+          <strong className="ed-stat-value">{summary.total.toFixed(2)} L</strong>
+        </article>
+      </section>
 
       {/* Production Table */}
       <Card className="mp-table-card">

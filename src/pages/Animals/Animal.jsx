@@ -20,6 +20,13 @@ import {
 } from '../../api/animals.api';
 
 import AnimalForm from './AnimalForm';
+import {
+  AnimalCard,
+  AnimatedCounter,
+  EmptyState,
+  PageHeader,
+  SummaryCard,
+} from '../../components/ui';
 import './animal-phase9.css';
 
 export default function Animals() {
@@ -175,26 +182,25 @@ export default function Animals() {
     }
   };
 
+  const activeCount = animals.filter((animal) => animal.status === 'ACTIVE').length;
+  const inactiveCount = animals.length - activeCount;
+
   return (
-    <div className="animal-phase9 interactive-module">
+    <div className="animal-phase9 ed-page">
 
-      {/* Header */}
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <div>
-          <h2 className="mb-1">पशु प्रबंधन <span className="animal-en-title">/ Animals</span></h2>
-          <p className="text-muted mb-0">
-            अपने पशुओं का रिकॉर्ड और स्थिति आसानी से संभालें। / Manage animals and their status.
-          </p>
-        </div>
+      <PageHeader
+        kicker="Animals"
+        title="पशु प्रबंधन / Animals"
+        subtitle="अपने पशुओं का रिकॉर्ड और स्थिति आसानी से संभालें। / Manage animals and their status."
+        actions={
+          canManage ? (
+            <Button className="animal-add-btn" onClick={handleAdd}>
+              ＋ पशु जोड़ें / Add Animal
+            </Button>
+          ) : null
+        }
+      />
 
-        {canManage && (
-          <Button className="animal-add-btn" onClick={handleAdd}>
-            ＋ पशु जोड़ें / Add Animal
-          </Button>
-        )}
-      </div>
-
-      {/* Error */}
       {error && (
         <Alert
           variant="danger"
@@ -207,81 +213,42 @@ export default function Animals() {
         </Alert>
       )}
 
-      {/* Search */}
-      <Card className="border-0 shadow-sm mb-4">
+      <Card className="ed-search-panel">
         <Card.Body>
           <InputGroup>
-            <InputGroup.Text>
-              🔍
-            </InputGroup.Text>
-
+            <InputGroup.Text>🔍</InputGroup.Text>
             <Form.Control
               placeholder="टैग, नाम, नस्ल या स्थिति खोजें / Search animals..."
               value={search}
-              onChange={(event) =>
-                setSearch(event.target.value)
-              }
+              onChange={(event) => setSearch(event.target.value)}
             />
           </InputGroup>
         </Card.Body>
       </Card>
 
-      {/* Statistics */}
-      <div className="row g-3 mb-4">
-
-        <div className="col-md-4">
-          <Card className="border-0 shadow-sm">
-            <Card.Body>
-              <div className="text-muted small">
-                कुल पशु / Total Animals
-              </div>
-
-              <div className="fs-3 fw-bold">
-                {animals.length}
-              </div>
-            </Card.Body>
-          </Card>
-        </div>
-
-        <div className="col-md-4">
-          <Card className="border-0 shadow-sm">
-            <Card.Body>
-              <div className="text-muted small">
-                सक्रिय पशु / Active Animals
-              </div>
-
-              <div className="fs-3 fw-bold text-success">
-                {
-                  animals.filter(
-                    (animal) =>
-                      animal.status === 'ACTIVE'
-                  ).length
-                }
-              </div>
-            </Card.Body>
-          </Card>
-        </div>
-
-        <div className="col-md-4">
-          <Card className="border-0 shadow-sm">
-            <Card.Body>
-              <div className="text-muted small">
-                निष्क्रिय पशु / Inactive Animals
-              </div>
-
-              <div className="fs-3 fw-bold">
-                {
-                  animals.filter(
-                    (animal) =>
-                      animal.status !== 'ACTIVE'
-                  ).length
-                }
-              </div>
-            </Card.Body>
-          </Card>
-        </div>
-
-      </div>
+      <section className="ed-kpi-grid ed-kpi-grid--3" aria-label="Animal summary">
+        <SummaryCard
+          tone="mint"
+          icon="🐄"
+          label="कुल पशु / Total"
+          value={<AnimatedCounter value={animals.length} />}
+          note="Herd size on this farm"
+        />
+        <SummaryCard
+          tone="sky"
+          icon="✓"
+          label="सक्रिय / Active"
+          value={<AnimatedCounter value={activeCount} />}
+          note="Currently in production"
+        />
+        <SummaryCard
+          tone="peach"
+          icon="○"
+          label="निष्क्रिय / Inactive"
+          value={<AnimatedCounter value={inactiveCount} />}
+          note="Sold, dry, or inactive"
+        />
+      </section>
 
       {/* Table */}
       <Card className="border-0 shadow-sm">
@@ -295,12 +262,61 @@ export default function Animals() {
               </div>
             </div>
           ) : filteredAnimals.length === 0 ? (
-            <div className="text-center py-5 text-muted">
-              {search
-                ? 'कोई पशु नहीं मिला / No animals found.'
-                : 'अभी कोई पशु दर्ज नहीं है / No animals available.'}
+            <div className="p-3 p-md-4">
+              <EmptyState
+                icon="🐄"
+                title={
+                  search
+                    ? 'कोई पशु नहीं मिला / No animals found'
+                    : 'अभी कोई पशु दर्ज नहीं है / No animals yet'
+                }
+                description={
+                  search
+                    ? 'Try another tag, name, breed, or status — or clear the search to see the full herd.'
+                    : 'Add your first animal to start tracking tags, status, and milk-ready stock. Your summary cards above update from live API data.'
+                }
+                action={
+                  canManage ? (
+                    <Button className="animal-add-btn" onClick={handleAdd}>
+                      ＋ पशु जोड़ें / Add Animal
+                    </Button>
+                  ) : null
+                }
+              />
             </div>
           ) : (
+            <>
+            <div className="ed-entity-grid mb-4">
+              {filteredAnimals.map((animal) => (
+                <AnimalCard
+                  key={`card-${animal._id}`}
+                  name={animal.name}
+                  tagNumber={animal.tagNumber}
+                  gender={animal.gender}
+                  status={animal.status}
+                  note={animal.breed || undefined}
+                  actions={
+                    canManage ? (
+                      <>
+                        <Button size="sm" variant="outline-primary" onClick={() => handleEdit(animal)}>
+                          Edit
+                        </Button>
+                        {animal.status !== 'ACTIVE' && (
+                          <Button size="sm" variant="outline-success" onClick={() => handleStatusChange(animal, 'ACTIVE')}>
+                            Activate
+                          </Button>
+                        )}
+                        {animal.status === 'ACTIVE' && (
+                          <Button size="sm" variant="outline-secondary" onClick={() => handleStatusChange(animal, 'SOLD')}>
+                            Sold
+                          </Button>
+                        )}
+                      </>
+                    ) : null
+                  }
+                />
+              ))}
+            </div>
             <div className="table-responsive">
 
               <Table
@@ -448,6 +464,7 @@ export default function Animals() {
               </Table>
 
             </div>
+            </>
           )}
 
         </Card.Body>

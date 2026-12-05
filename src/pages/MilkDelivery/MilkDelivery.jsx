@@ -1,14 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   Alert,
-  Badge,
   Button,
   Card,
   Col,
   Form,
   Row,
   Spinner,
-  Table,
 } from "react-bootstrap";
 
 import {
@@ -19,6 +17,12 @@ import {
 } from "../../api/milkDelivery.api";
 
 import { getActiveCustomersApi } from "../../api/customers.api";
+import {
+  EmptyState,
+  PageHeader,
+  StatusBadge,
+  SummaryCard,
+} from "../../components/ui";
 
 // Milk delivery quantity options: 0 to 10 litres in 0.25 L steps.
 const QUANTITIES = Array.from({ length: 41 }, (_, index) => {
@@ -504,130 +508,139 @@ function MilkDelivery() {
   );
 
   return (
-    <div className="container-fluid farmer-delivery-page interactive-module">
-      <div className="farmer-delivery-hero glass-panel">
-        <div className="farmer-delivery-hero-copy">
-          <span className="farmer-eyebrow">{language === "hi" ? "आज का काम" : "TODAY'S WORK"}</span>
-          <h1>{t.title}</h1>
-          <p>{t.subtitle}</p>
-        </div>
-        <div className="farmer-delivery-date">
-          <Form.Label htmlFor="milk-delivery-date">{t.date}</Form.Label>
-          <Form.Control
-            id="milk-delivery-date"
-            type="date"
-            size="lg"
-            value={date}
-            onChange={(event) => setDate(event.target.value)}
-          />
-          <Button variant="light" onClick={() => setDate(getToday())}>
-            {t.today}
-          </Button>
-        </div>
-      </div>
+    <div className="farmer-delivery-page ed-page">
+      <PageHeader
+        kicker={language === "hi" ? "आज का काम" : "TODAY'S WORK"}
+        title={t.title}
+        subtitle={t.subtitle}
+        actions={
+          <div className="farmer-delivery-date ed-period-card">
+            <Form.Label htmlFor="milk-delivery-date">{t.date}</Form.Label>
+            <Form.Control
+              id="milk-delivery-date"
+              type="date"
+              value={date}
+              onChange={(event) => setDate(event.target.value)}
+            />
+            <Button variant="outline-secondary" size="sm" onClick={() => setDate(getToday())}>
+              {t.today}
+            </Button>
+          </div>
+        }
+      />
 
       {error && <Alert variant="danger" dismissible onClose={() => setError("")}>{error}</Alert>}
       {success && <Alert variant="success" dismissible onClose={() => setSuccess("")}>{success}</Alert>}
 
-      <Row className="g-3 farmer-delivery-summary">
-        <Col xs={12} sm={4}>
-          <Card className="farmer-summary-card morning-summary h-100"><Card.Body>
-            <div className="farmer-summary-icon" aria-hidden="true">🌅</div>
-            <div className="farmer-summary-label">{t.morning}</div>
-            <div className="farmer-summary-value">{formatLiters(morningTotal)}</div>
-          </Card.Body></Card>
-        </Col>
-        <Col xs={12} sm={4}>
-          <Card className="farmer-summary-card evening-summary h-100"><Card.Body>
-            <div className="farmer-summary-icon" aria-hidden="true">🌇</div>
-            <div className="farmer-summary-label">{t.evening}</div>
-            <div className="farmer-summary-value">{formatLiters(eveningTotal)}</div>
-          </Card.Body></Card>
-        </Col>
-        <Col xs={12} sm={4}>
-          <Card className="farmer-summary-card total-summary h-100"><Card.Body>
-            <div className="farmer-summary-icon" aria-hidden="true">🥛</div>
-            <div className="farmer-summary-label">{t.total}</div>
-            <div className="farmer-summary-value">{formatLiters(totalLiters)}</div>
-          </Card.Body></Card>
-        </Col>
-      </Row>
+      <section className="ed-kpi-grid ed-kpi-grid--3" aria-label="Delivery summary">
+        <SummaryCard tone="yellow" icon="🌅" label={t.morning} value={formatLiters(morningTotal)} />
+        <SummaryCard tone="peach" icon="🌇" label={t.evening} value={formatLiters(eveningTotal)} />
+        <SummaryCard tone="mint" icon="🥛" label={t.total} value={formatLiters(totalLiters)} />
+      </section>
 
-      <div className="farmer-delivery-toolbar">
-        <div>
-          <h2>{t.customers}</h2>
-          <p>{visibleRows.length} {t.customerCount} · {date}</p>
-        </div>
-        <div className="farmer-delivery-toolbar-actions">
-          <Form.Control
-            className="farmer-customer-search"
-            type="search"
-            size="lg"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder={t.searchPlaceholder}
-            aria-label={t.search}
-          />
-          <Button className="farmer-save-all" size="lg" onClick={saveAll} disabled={saving || rows.length === 0}>
-            {saving ? <><Spinner size="sm" animation="border" className="me-2" />{t.savingAll}</> : t.saveAll}
-          </Button>
-          <Button variant="outline-secondary" size="lg" onClick={loadDeliveries} disabled={loading} aria-label={t.refresh}>
-            {loading ? <Spinner size="sm" animation="border" /> : "↻"} <span className="farmer-refresh-label">{t.refresh}</span>
-          </Button>
-        </div>
-      </div>
+      <Card className="ed-search-panel">
+        <Card.Body>
+          <div className="farmer-delivery-toolbar">
+            <div>
+              <h2>{t.customers}</h2>
+              <p className="mb-0 text-muted">{visibleRows.length} {t.customerCount} · {date}</p>
+            </div>
+            <div className="farmer-delivery-toolbar-actions">
+              <Form.Control
+                className="farmer-customer-search"
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder={t.searchPlaceholder}
+                aria-label={t.search}
+              />
+              <Button className="farmer-save-all" onClick={saveAll} disabled={saving || rows.length === 0}>
+                {saving ? <><Spinner size="sm" animation="border" className="me-2" />{t.savingAll}</> : t.saveAll}
+              </Button>
+              <Button variant="outline-secondary" onClick={loadDeliveries} disabled={loading} aria-label={t.refresh}>
+                {loading ? <Spinner size="sm" animation="border" /> : "↻"} <span className="farmer-refresh-label">{t.refresh}</span>
+              </Button>
+            </div>
+          </div>
+        </Card.Body>
+      </Card>
 
       {loading ? (
-        <div className="farmer-delivery-empty"><Spinner animation="border" /><p>{t.loading}</p></div>
+        <EmptyState icon="🥛" title={t.loading} />
       ) : visibleRows.length === 0 ? (
-        <div className="farmer-delivery-empty"><span aria-hidden="true">🔎</span><h3>{t.noCustomers}</h3></div>
+        <EmptyState icon="🔎" title={t.noCustomers} />
       ) : (
-        <div className="farmer-customer-card-list">
+        <div className="ed-entity-grid farmer-delivery-entity-grid">
           {visibleRows.map((row, index) => (
-            <Card className="farmer-customer-card" key={row.customerId}>
-              <Card.Body>
-                <div className="farmer-customer-card-top">
-                  <div className="farmer-customer-identity">
-                    <div className="farmer-customer-avatar" aria-hidden="true">{String(row.customer.name || "?").trim().charAt(0).toLocaleUpperCase()}</div>
-                    <div>
-                      <div className="farmer-customer-number">{language === "hi" ? `ग्राहक ${index + 1}` : `CUSTOMER ${index + 1}`}</div>
-                      <h3>{row.customer.name}</h3>
-                      <div className="farmer-customer-rate">{t.rate}: <strong>₹{Number(row.ratePerLiter || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 })}</strong> / {t.perLiter}</div>
+            <article
+              key={row.customerId}
+              className={`ed-entity-card ${row.existing ? "ed-tone-mint" : "ed-tone-yellow"}`}
+            >
+              <div className="farmer-customer-card-top">
+                <div className="farmer-customer-identity">
+                  <div className="farmer-customer-avatar" aria-hidden="true">
+                    {String(row.customer.name || "?").trim().charAt(0).toLocaleUpperCase()}
+                  </div>
+                  <div>
+                    <div className="farmer-customer-number">
+                      {language === "hi" ? `ग्राहक ${index + 1}` : `CUSTOMER ${index + 1}`}
+                    </div>
+                    <h3>{row.customer.name}</h3>
+                    <div className="farmer-customer-rate">
+                      {t.rate}:{" "}
+                      <strong>
+                        ₹{Number(row.ratePerLiter || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                      </strong>{" "}
+                      / {t.perLiter}
                     </div>
                   </div>
-                  <Badge bg={row.existing ? "success" : "secondary"} className="farmer-delivery-status">
-                    {row.existing ? t.recorded : t.pending}
-                  </Badge>
                 </div>
+                <StatusBadge
+                  tone={row.existing ? "success" : "warning"}
+                  label={row.existing ? t.recorded : t.pending}
+                />
+              </div>
 
-                <Row className="g-4 farmer-customer-quantities">
-                  <Col xs={12} lg={6}>{renderQuantityControl(row, "morning", t.morning)}</Col>
-                  <Col xs={12} lg={6}>{renderQuantityControl(row, "evening", t.evening)}</Col>
-                </Row>
+              <Row className="g-4 farmer-customer-quantities">
+                <Col xs={12} lg={6}>{renderQuantityControl(row, "morning", t.morning)}</Col>
+                <Col xs={12} lg={6}>{renderQuantityControl(row, "evening", t.evening)}</Col>
+              </Row>
 
-                <div className="farmer-customer-card-bottom">
-                  <div className="farmer-customer-total">
-                    <span>{language === "hi" ? "आज कुल" : "Today's total"}</span>
-                    <strong>{formatLiters(Number(row.morning || 0) + Number(row.evening || 0))}</strong>
-                  </div>
-                  <div className="farmer-customer-actions">
-                    {row.existing && (
-                      <Button variant="outline-danger" size="lg" onClick={() => deleteDelivery(row)} disabled={saving}>
-                        {t.delete}
-                      </Button>
-                    )}
-                    <Button className="farmer-record-button" size="lg" onClick={() => saveRow(row)} disabled={saving && editingId === row.customerId}>
-                      {saving && editingId === row.customerId ? <Spinner size="sm" animation="border" /> : row.existing ? t.update : t.save}
+              <div className="farmer-customer-card-bottom">
+                <div className="farmer-customer-total">
+                  <span>{language === "hi" ? "आज कुल" : "Today's total"}</span>
+                  <strong>{formatLiters(Number(row.morning || 0) + Number(row.evening || 0))}</strong>
+                </div>
+                <div className="farmer-customer-actions">
+                  {row.existing && (
+                    <Button variant="outline-danger" size="lg" onClick={() => deleteDelivery(row)} disabled={saving}>
+                      {t.delete}
                     </Button>
-                  </div>
+                  )}
+                  <Button
+                    className="farmer-record-button"
+                    size="lg"
+                    onClick={() => saveRow(row)}
+                    disabled={saving && editingId === row.customerId}
+                  >
+                    {saving && editingId === row.customerId ? (
+                      <Spinner size="sm" animation="border" />
+                    ) : row.existing ? (
+                      t.update
+                    ) : (
+                      t.save
+                    )}
+                  </Button>
                 </div>
-              </Card.Body>
-            </Card>
+              </div>
+            </article>
           ))}
         </div>
       )}
 
-      {!loading && rows.length === 0 && <div className="farmer-delivery-empty">{t.noActiveCustomers}</div>}
+      {!loading && rows.length === 0 && (
+        <EmptyState icon="👥" title={t.noActiveCustomers} />
+      )}
     </div>
   );
 }

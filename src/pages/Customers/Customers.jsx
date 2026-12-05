@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 
 import {
   Alert,
-  Badge,
   Button,
   Card,
   Col,
@@ -25,6 +24,12 @@ import {
 } from "../../api/milkDelivery.api";
 
 import CustomerForm from "./CustomerForm";
+import {
+  CustomerCard,
+  EmptyState,
+  PageHeader,
+  SummaryCard,
+} from "../../components/ui";
 import "./customer-phase8.css";
 
 import { useAuth } from "../../context/AuthContext";
@@ -508,7 +513,7 @@ export default function Customers() {
 
   if (selectedCustomer) {
     return (
-      <div className="customer-phase8 interactive-module">
+      <div className="customer-phase8 ed-page">
         {/* Header */}
         <div className="page-heading">
           <div>
@@ -829,49 +834,25 @@ export default function Customers() {
   // ---------------------------------------------------------
 
   return (
-    <div className="customer-phase8 interactive-module">
+    <div className="customer-phase8 ed-page">
       {/* Heading */}
-      <div className="page-heading">
-        <div>
-          <h2 className="farmer-page-title">
-            {isHindi ? "ग्राहक" : "Customers"}
-          </h2>
+      <PageHeader
+        kicker={isHindi ? "ग्राहक" : "Customers"}
+        title={isHindi ? "ग्राहक प्रबंधन" : "Customer management"}
+        subtitle={isHindi ? "दूध लेने वाले लोगों का हिसाब रखें" : "Manage milk customers and delivery schedules"}
+        actions={
+          canManage ? (
+            <Button className="farmer-primary-action" onClick={handleAdd}>
+              {isHindi ? "+ ग्राहक जोड़ें" : "+ Add customer"}
+            </Button>
+          ) : null
+        }
+      />
 
-          <p className="text-muted mb-0 farmer-page-subtitle">
-            {isHindi ? "दूध लेने वाले लोगों का हिसाब रखें" : "Manage milk customers and delivery schedules"}
-          </p>
-        </div>
-
-        {canManage && (
-          <Button className="farmer-primary-action" onClick={handleAdd}>
-            {isHindi ? "+ ग्राहक जोड़ें" : "+ Add customer"}
-          </Button>
-        )}
-      </div>
-
-      {/* Customer overview */}
-      <section className="customer-overview-grid" aria-label={isHindi ? "ग्राहक सारांश" : "Customer overview"}>
-        <Card className="customer-overview-card customer-overview-total">
-          <Card.Body>
-            <div className="customer-overview-label">{isHindi ? "कुल ग्राहक" : "Total customers"}</div>
-            <div className="customer-overview-value">{customers.length}</div>
-            <div className="customer-overview-hint">{isHindi ? "सभी दर्ज ग्राहक" : "All registered customers"}</div>
-          </Card.Body>
-        </Card>
-        <Card className="customer-overview-card customer-overview-active">
-          <Card.Body>
-            <div className="customer-overview-label">{isHindi ? "चालू ग्राहक" : "Active customers"}</div>
-            <div className="customer-overview-value">{customers.filter((customer) => customer.active).length}</div>
-            <div className="customer-overview-hint">{isHindi ? "जिनकी डिलीवरी चालू है" : "Currently receiving service"}</div>
-          </Card.Body>
-        </Card>
-        <Card className="customer-overview-card customer-overview-inactive">
-          <Card.Body>
-            <div className="customer-overview-label">{isHindi ? "बंद ग्राहक" : "Inactive customers"}</div>
-            <div className="customer-overview-value">{customers.filter((customer) => !customer.active).length}</div>
-            <div className="customer-overview-hint">{isHindi ? "जिनकी डिलीवरी बंद है" : "Currently inactive"}</div>
-          </Card.Body>
-        </Card>
+      <section className="ed-kpi-grid ed-kpi-grid--3" aria-label={isHindi ? "ग्राहक सारांश" : "Customer overview"}>
+        <SummaryCard tone="mint" icon="👥" label={isHindi ? "कुल ग्राहक" : "Total customers"} value={customers.length} note={isHindi ? "सभी दर्ज ग्राहक" : "All registered customers"} />
+        <SummaryCard tone="sky" icon="✓" label={isHindi ? "चालू ग्राहक" : "Active customers"} value={customers.filter((customer) => customer.active).length} note={isHindi ? "डिलीवरी चालू" : "Currently receiving service"} />
+        <SummaryCard tone="peach" icon="○" label={isHindi ? "बंद ग्राहक" : "Inactive customers"} value={customers.filter((customer) => !customer.active).length} note={isHindi ? "डिलीवरी बंद" : "Currently inactive"} />
       </section>
 
       {/* Error */}
@@ -889,8 +870,7 @@ export default function Customers() {
         </Alert>
       )}
 
-      {/* Farmer-friendly customer cards */}
-      <Card className="farmer-customer-panel">
+      <Card className="ed-search-panel farmer-customer-panel">
         <Card.Body>
           <Row className="g-3 align-items-center mb-4">
             <Col xs={12} md={7}>
@@ -913,81 +893,62 @@ export default function Customers() {
           </Row>
 
           {loading ? (
-            <div className="page-loading">
-              <Spinner animation="border" />
-              <span>{isHindi ? "ग्राहक लोड हो रहे हैं…" : "Loading customers…"}</span>
-            </div>
+            <EmptyState icon="👥" title={isHindi ? "ग्राहक लोड हो रहे हैं…" : "Loading customers…"} />
           ) : filteredCustomers.length === 0 ? (
-            <div className="farmer-empty-state">
-              <span className="farmer-empty-icon" aria-hidden="true">👥</span>
-              <h5>{isHindi ? "कोई ग्राहक नहीं मिला" : "No customers found"}</h5>
-              <p>{search
-                ? (isHindi ? "दूसरा नाम या मोबाइल नंबर खोजें।" : "Try another name or mobile number.")
-                : (isHindi ? "शुरू करने के लिए पहला ग्राहक जोड़ें।" : "Add your first customer to get started.")}</p>
-              {canManage && !search && (
-                <Button className="farmer-primary-action" onClick={handleAdd}>
-                  {isHindi ? "+ ग्राहक जोड़ें" : "+ Add customer"}
-                </Button>
-              )}
-            </div>
+            <EmptyState
+              icon="👥"
+              title={isHindi ? "कोई ग्राहक नहीं मिला" : "No customers found"}
+              description={
+                search
+                  ? (isHindi ? "दूसरा नाम या मोबाइल नंबर खोजें।" : "Try another name or mobile number.")
+                  : (isHindi ? "शुरू करने के लिए पहला ग्राहक जोड़ें।" : "Add your first customer to get started.")
+              }
+              action={
+                canManage && !search ? (
+                  <Button className="farmer-primary-action" onClick={handleAdd}>
+                    {isHindi ? "+ ग्राहक जोड़ें" : "+ Add customer"}
+                  </Button>
+                ) : null
+              }
+            />
           ) : (
-            <Row className="g-3 farmer-customer-grid">
+            <div className="ed-entity-grid farmer-customer-grid">
               {filteredCustomers.map((customer) => (
-                <Col xs={12} sm={6} xl={4} key={customer._id}>
-                  <Card className={`farmer-customer-card h-100 ${customer.active ? "is-active" : "is-inactive"}`}>
-                    <Card.Body className="d-flex flex-column">
-                      <div className="d-flex align-items-start gap-3 mb-3">
-                        <div className="farmer-customer-avatar" aria-hidden="true">
-                          {(customer.name || "?").trim().slice(0, 1).toLocaleUpperCase()}
-                        </div>
-                        <div className="flex-grow-1 min-w-0">
-                          <h3 className="farmer-customer-name">{customer.name}</h3>
-                          <div className="farmer-customer-mobile">{customer.mobile || (isHindi ? "मोबाइल नंबर नहीं है" : "No mobile number")}</div>
-                          {customer.address && <div className="farmer-customer-address">{customer.address}</div>}
-                        </div>
-                        <Badge bg={customer.active ? "success" : "secondary"} className="farmer-status-badge">
-                          {customer.active ? (isHindi ? "चालू" : "Active") : (isHindi ? "बंद" : "Inactive")}
-                        </Badge>
-                      </div>
-
-                      <div className="farmer-customer-details">
-                        <div className="farmer-customer-detail">
-                          <span>{isHindi ? "सुबह का दूध" : "Morning milk"}</span>
-                          <strong>{formatQuantity(customer.morning)}</strong>
-                        </div>
-                        <div className="farmer-customer-detail">
-                          <span>{isHindi ? "शाम का दूध" : "Evening milk"}</span>
-                          <strong>{formatQuantity(customer.evening)}</strong>
-                        </div>
-                        <div className="farmer-customer-detail farmer-rate-detail">
-                          <span>{isHindi ? "दूध का भाव" : "Milk rate"}</span>
-                          <strong>₹{Number(customer.ratePerLiter || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 })} / L</strong>
-                        </div>
-                      </div>
-
-                      <div className="farmer-customer-actions mt-auto pt-3">
-                        <Button className="farmer-view-action" onClick={() => handleViewRecords(customer)}>
-                          {isHindi ? "📒 हिसाब देखें" : "📒 View account"}
-                        </Button>
-                        {canManage && (
-                          <div className="farmer-secondary-actions">
-                            <Button variant="outline-primary" onClick={() => handleEdit(customer)}>
-                              {isHindi ? "बदलें" : "Edit"}
-                            </Button>
-                            <Button
-                              variant={customer.active ? "outline-danger" : "outline-success"}
-                              onClick={() => handleToggleStatus(customer)}
-                            >
-                              {customer.active ? (isHindi ? "बंद करें" : "Deactivate") : (isHindi ? "चालू करें" : "Activate")}
-                            </Button>
-                          </div>
-                        )}
-                      </div>
-                    </Card.Body>
-                  </Card>
-                </Col>
+                <CustomerCard
+                  key={customer._id}
+                  name={customer.name}
+                  mobile={customer.mobile || (isHindi ? "मोबाइल नंबर नहीं है" : "No mobile number")}
+                  address={customer.address || undefined}
+                  morningQty={formatQuantity(customer.morning)}
+                  eveningQty={formatQuantity(customer.evening)}
+                  rate={`₹${Number(customer.ratePerLiter || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 })} / L`}
+                  active={customer.active}
+                  isHindi={isHindi}
+                  tone={customer.active ? "mint" : "peach"}
+                  actions={
+                    <>
+                      <Button className="farmer-view-action" size="sm" onClick={() => handleViewRecords(customer)}>
+                        {isHindi ? "📒 हिसाब देखें" : "📒 View account"}
+                      </Button>
+                      {canManage && (
+                        <>
+                          <Button variant="outline-primary" size="sm" onClick={() => handleEdit(customer)}>
+                            {isHindi ? "बदलें" : "Edit"}
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant={customer.active ? "outline-danger" : "outline-success"}
+                            onClick={() => handleToggleStatus(customer)}
+                          >
+                            {customer.active ? (isHindi ? "बंद करें" : "Deactivate") : (isHindi ? "चालू करें" : "Activate")}
+                          </Button>
+                        </>
+                      )}
+                    </>
+                  }
+                />
               ))}
-            </Row>
+            </div>
           )}
         </Card.Body>
       </Card>

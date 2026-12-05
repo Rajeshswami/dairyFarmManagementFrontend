@@ -885,40 +885,10 @@ body { background: var(--dairy-page); color: var(--dairy-ink); }
   .farmer-delivery-status { padding: 7px 8px; font-size: 11px; }
 }
 
-/* Reports page: visible farmer-friendly layout */
-.farmer-reports-page { --report-green:#176b45; --report-dark:#124c35; --report-mint:#e8f5eb; padding-bottom:32px; color:#20352a; }
-.farmer-reports-hero { display:flex; align-items:center; justify-content:space-between; gap:24px; margin:0 0 28px; padding:clamp(22px,3.5vw,38px); border-radius:24px; color:#fff; background:linear-gradient(120deg,#124c35,#176b45 65%,#4b9b73); box-shadow:0 12px 28px rgba(18,76,53,.15); }
-.farmer-reports-hero-copy { min-width:0; }
-.farmer-reports-eyebrow { display:inline-block; margin-bottom:9px; font-size:11px; font-weight:900; letter-spacing:.14em; opacity:.78; }
-.farmer-reports-hero h1 { margin:0 0 10px; font-size:clamp(27px,3vw,38px); line-height:1.15; font-weight:900; }
-.farmer-reports-hero p { margin:0; font-size:clamp(15px,1.5vw,18px); opacity:.92; }
-.farmer-reports-hero-icon { display:grid; place-items:center; flex:0 0 86px; width:86px; height:86px; border:1px solid rgba(255,255,255,.28); border-radius:24px; background:rgba(255,255,255,.14); font-size:42px; }
-.farmer-reports-section { margin-bottom:28px; }
-.farmer-reports-section-heading { display:flex; align-items:center; gap:13px; margin-bottom:14px; }
-.farmer-reports-step { display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px; border-radius:14px; color:#145536; background:#dff1e4; font-size:18px; font-weight:900; }
-.farmer-reports-section-heading h2 { margin:0 0 3px; color:#1c3327; font-size:22px; font-weight:850; }
-.farmer-reports-section-heading p { margin:0; color:#66756b; font-size:14px; }
-.farmer-reports-card { overflow:hidden; border:1px solid #e3ece5; border-radius:20px; background:#fff; box-shadow:0 5px 20px rgba(20,40,30,.055); }
-.farmer-reports-card > .card-body { padding:clamp(16px,2.4vw,25px); }
-.farmer-reports-tabs .d-flex { display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px!important; }
-.farmer-report-tab { min-height:58px; border-radius:13px; padding:10px 12px; font-weight:800; white-space:normal; }
-.farmer-report-tab.btn-success,.farmer-generate-report.btn-success { background:#176b45; border-color:#176b45; }
-.farmer-report-tab.btn-success:hover,.farmer-generate-report.btn-success:hover { background:#124c35; border-color:#124c35; }
-.farmer-reports-filters .form-label { margin-bottom:8px; color:#344a3b; font-weight:800; }
-.farmer-reports-filters .form-control,.farmer-reports-filters .form-select { min-height:49px; border-color:#dce7de; border-radius:11px; }
-.farmer-generate-report { min-height:49px; padding:10px 22px; border-radius:11px; font-weight:850; }
-.farmer-report-summary-card { height:100%; border:1px solid #e4ece5; border-radius:17px; box-shadow:0 5px 18px rgba(20,40,30,.05); }
-.farmer-report-summary-card .card-body { padding:20px; }
-.farmer-report-summary-card .text-muted { color:#607067!important; font-weight:650; }
-.farmer-report-summary-card .fs-4 { color:#174d35; font-size:clamp(23px,2.4vw,31px)!important; font-weight:900; overflow-wrap:anywhere; }
-.farmer-reports-output .table { margin-bottom:0; vertical-align:middle; }
-.farmer-reports-output .table thead th { padding:14px 15px; color:#315340; background:#edf7ef; border-bottom:1px solid #dce9df; font-size:13px; white-space:nowrap; }
-.farmer-reports-output .table tbody td { padding:14px 15px; border-color:#edf1ed; }
-.farmer-reports-output .table tbody tr:last-child td { border-bottom:0; }
-.farmer-reports-export .card-body > div { justify-content:flex-end; flex-wrap:wrap; gap:10px!important; }
-.farmer-reports-export .btn { min-height:44px; border-radius:10px; padding:9px 16px; font-weight:800; }
-@media(max-width:767.98px) { .farmer-reports-hero { align-items:flex-start; border-radius:18px; } .farmer-reports-hero-icon { flex-basis:58px; width:58px; height:58px; border-radius:17px; font-size:30px; } .farmer-reports-tabs .d-flex { grid-template-columns:repeat(2,minmax(0,1fr)); } .farmer-report-tab { min-height:54px; } .farmer-reports-section-heading h2 { font-size:20px; } .farmer-reports-output .table thead th,.farmer-reports-output .table tbody td { padding:11px 12px; } }
-@media(max-width:420px) { .farmer-reports-hero-icon { display:none; } .farmer-reports-tabs .d-flex { grid-template-columns:1fr; } .farmer-reports-export .card-body > div { display:grid!important; grid-template-columns:1fr; } }
+/* Reports page — layout handled by report-phase5.css + epath-dairy-ui.css */
+.farmer-reports-page {
+  color: var(--ed-text);
+}
 
 /* =========================================================
    Milk Delivery — Phase 10 visual refinement
@@ -1047,6 +1017,49 @@ body { background: var(--dairy-page); color: var(--dairy-ink); }
   border-radius: 17px;
   background: #fbfdfb;
 }
+
+/* Milk delivery on ed-page: opaque entity cards, no hero/toolbar chrome */
+.farmer-delivery-page.ed-page {
+  max-width: none;
+  margin-inline: 0;
+  padding-bottom: 0;
+}
+.farmer-delivery-page.ed-page .farmer-delivery-date .form-control {
+  border: 1px solid #dce8df;
+  border-radius: 12px;
+  font-weight: 650;
+  background: #fff;
+  color: inherit;
+}
+.farmer-delivery-page.ed-page .farmer-delivery-date .btn {
+  border-radius: 12px;
+  color: var(--farmer-green-dark);
+}
+.farmer-delivery-page.ed-page .farmer-delivery-toolbar {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.farmer-delivery-page .farmer-delivery-entity-grid {
+  grid-template-columns: 1fr;
+}
+.farmer-delivery-page .ed-entity-card .farmer-customer-card-top {
+  border-bottom-color: rgba(11, 70, 50, 0.12);
+}
+.farmer-delivery-page .ed-entity-card .farmer-customer-card-bottom {
+  border-top-color: rgba(11, 70, 50, 0.12);
+}
+.farmer-delivery-page .ed-entity-card:focus-within {
+  border-color: #9bc8a9;
+  box-shadow: 0 0 0 3px rgba(25, 116, 71, 0.08);
+}
+.farmer-delivery-page .ed-entity-card .farmer-quantity-block {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(11, 70, 50, 0.1);
+}
+
 @media (max-width: 767px) {
   .farmer-delivery-page .farmer-delivery-hero { border-radius: 17px; }
   .farmer-delivery-page .farmer-delivery-hero::after { right: 4%; font-size: 82px; }
@@ -1592,7 +1605,8 @@ body {
   background: rgba(255,255,255,.63);
 }
 .sidebar-link.active .sidebar-link-arrow { opacity: 1; transform: translateX(0); color: #286442; }
-.main-area { margin-left: 264px; width: calc(100% - 264px); }
+/* Sidebar is in flex flow now — do not reserve a fixed left gutter */
+.main-area { margin-left: 0; width: auto; flex: 1 1 auto; min-width: 0; }
 .app-header {
   min-height: 86px;
   padding: 14px clamp(18px, 3vw, 40px);
