@@ -13,3 +13,4 @@
 # Set RENDER_API_ORIGIN in Netlify env to your Render URL, e.g.
 # https://your-service.onrender.com
 # (no trailing slash). Until then, keep the existing Netlify UI /api proxy.
+# API proxy origin: set API_ORIGIN / FLY_API_ORIGIN in Netlify env (Fly preferred).
