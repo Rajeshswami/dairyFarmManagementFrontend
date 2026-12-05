@@ -18,7 +18,7 @@ function isUserPayload(value) {
     value &&
     typeof value === 'object' &&
     !Array.isArray(value) &&
-    (value.id || value._id || value.email || value.role)
+    (value.id || value._id || value.email || value.mobile || value.role)
   );
 }
 
@@ -47,8 +47,8 @@ export function AuthProvider({ children }) {
     loadUser();
   }, []);
 
-  const login = async (email, password) => {
-    const result = await loginApi(email, password);
+  const login = async (identifier, password) => {
+    const result = await loginApi(identifier, password);
     const nextUser = result?.user;
 
     if (!isUserPayload(nextUser)) {
