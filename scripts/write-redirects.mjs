@@ -4,18 +4,25 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = join(root, 'public');
-const origin = (process.env.RENDER_API_ORIGIN || '').replace(/\/$/, '');
+
+const origin = (
+  process.env.API_ORIGIN ||
+  process.env.FLY_API_ORIGIN ||
+  process.env.RENDER_API_ORIGIN ||
+  ''
+).replace(/\/$/, '');
 
 mkdirSync(publicDir, { recursive: true });
 
 const lines = [];
 
 if (origin) {
+  // Force proxy ahead of the SPA fallback.
   lines.push(`/api/*  ${origin}/api/:splat  200!`);
   console.log(`Netlify API proxy → ${origin}/api/:splat`);
 } else {
   console.warn(
-    'RENDER_API_ORIGIN is not set. Skipping /api proxy in _redirects — keep the existing Netlify UI redirect or set this env var before build.',
+    'API_ORIGIN / FLY_API_ORIGIN / RENDER_API_ORIGIN is not set. /api will NOT reach Nest and login will break.',
   );
 }
 

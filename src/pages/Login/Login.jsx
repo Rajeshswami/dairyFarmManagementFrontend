@@ -28,12 +28,18 @@ export default function Login() {
       await login(email, password);
       navigate('/', { replace: true });
     } catch (err) {
-      const message = err.response?.data?.message;
-      setError(
-        Array.isArray(message)
-          ? message.join(', ')
-          : message || 'Login failed',
-      );
+      if (err.code === 'API_PROXY_MISSING' || err.code === 'ECONNABORTED') {
+        setError(
+          'Server is not connected. Ask admin to set the API URL on Netlify and redeploy.',
+        );
+      } else {
+        const message = err.response?.data?.message;
+        setError(
+          Array.isArray(message)
+            ? message.join(', ')
+            : message || err.message || 'Login failed',
+        );
+      }
     } finally {
       setLoading(false);
     }

@@ -13,6 +13,15 @@ import {
 
 const AuthContext = createContext(null);
 
+function isUserPayload(value) {
+  return (
+    value &&
+    typeof value === 'object' &&
+    !Array.isArray(value) &&
+    (value.id || value._id || value.email || value.role)
+  );
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -20,6 +29,11 @@ export function AuthProvider({ children }) {
   const loadUser = async () => {
     try {
       const currentUser = await getMeApi();
+
+      if (!isUserPayload(currentUser)) {
+        setUser(null);
+        return;
+      }
 
       setUser(currentUser);
     } catch {
@@ -34,14 +48,15 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = async (email, password) => {
-    const result = await loginApi(
-      email,
-      password
-    );
+    const result = await loginApi(email, password);
+    const nextUser = result?.user;
 
-    setUser(result.user);
+    if (!isUserPayload(nextUser)) {
+      throw new Error('Login succeeded but user payload was invalid');
+    }
 
-    return result.user;
+    setUser(nextUser);
+    return nextUser;
   };
 
   const logout = async () => {
@@ -72,9 +87,7 @@ export function useAuth() {
   const context = useContext(AuthContext);
 
   if (!context) {
-    throw new Error(
-      'useAuth must be used inside AuthProvider'
-    );
+    throw new Error('useAuth must be used inside AuthProvider');
   }
 
   return context;
