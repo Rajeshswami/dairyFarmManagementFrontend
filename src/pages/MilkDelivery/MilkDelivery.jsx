@@ -504,8 +504,8 @@ function MilkDelivery() {
   );
 
   return (
-    <div className="container-fluid farmer-delivery-page">
-      <div className="farmer-delivery-hero">
+    <div className="container-fluid farmer-delivery-page interactive-module">
+      <div className="farmer-delivery-hero glass-panel">
         <div className="farmer-delivery-hero-copy">
           <span className="farmer-eyebrow">{language === "hi" ? "आज का काम" : "TODAY'S WORK"}</span>
           <h1>{t.title}</h1>

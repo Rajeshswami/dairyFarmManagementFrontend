@@ -737,8 +737,8 @@ function Reports() {
   };
 
   return (
-    <div className="container-fluid farmer-reports-page">
-      <section className="farmer-reports-hero">
+    <div className="container-fluid farmer-reports-page interactive-module">
+      <section className="farmer-reports-hero glass-panel">
         <div className="farmer-reports-hero-copy">
           <span className="farmer-reports-eyebrow">FARM OVERVIEW</span>
           <h1>Reports & हिसाब-किताब</h1>

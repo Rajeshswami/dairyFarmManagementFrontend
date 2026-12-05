@@ -531,8 +531,8 @@ export default function VoiceAssistant() {
   }, [busy, listening, pendingAction, conversationDraft]);
 
   return (
-    <div className="voice-page">
-      <section className="voice-hero">
+    <div className="voice-page interactive-module">
+      <section className="voice-hero glass-panel">
         <div className="voice-hero-copy">
           <span className="voice-eyebrow">अपनी डेयरी • VOICE ASSISTANT</span>
           <h1>बोलकर चलाएँ अपनी डेयरी</h1>

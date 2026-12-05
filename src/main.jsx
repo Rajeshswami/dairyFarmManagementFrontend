@@ -8,6 +8,7 @@ import './modern-organic-palette.css';
 import './soft-card-dairy-theme.css';
 import './soft-card-pages.css';
 import './login-brand.css';
+import './interactive-theme.css';
 
 import App from './App';
 import { AuthProvider } from './context/AuthContext';

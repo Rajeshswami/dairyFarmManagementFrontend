@@ -261,10 +261,10 @@ export default function MilkProduction() {
   };
 
   return (
-    <div className="mp-page">
+    <div className="mp-page interactive-module">
 
       {/* Header */}
-      <div className="mp-hero">
+      <div className="mp-hero glass-panel">
         <div>
           <h2 className="mb-1">दूध उत्पादन <span>/ Milk Production</span></h2>
 

@@ -18,16 +18,62 @@ export default function Header({ onMenuToggle }) {
   const navigate = useNavigate();
   const handleLogout = async () => { await logout(); navigate('/login', { replace: true }); };
   const today = new Date();
-  return <header className="app-header">
-    <div className="header-left">
-      <button type="button" className="mobile-menu-button" aria-label="Open navigation" onClick={onMenuToggle}><span/><span/><span/></button>
-      <div className="header-title"><h5 className="mb-0">{language === 'hi' ? 'नमस्ते' : 'Welcome'}, {user?.name || (language === 'hi' ? 'जी' : 'there')} 👋</h5><small>{language === 'hi' ? 'आज की डेयरी गतिविधियों का सारांश' : 'Here is what is happening on your farm today'}</small></div>
-    </div>
-    <div className="header-user">
-      <div className="header-date-card"><span className="header-date-icon">▦</span><div><small>{language === 'hi' ? 'आज की तारीख' : "Today's date"}</small><strong>{today.toLocaleDateString(language === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' })}</strong></div></div>
-      <label className="language-picker-label"><span className="visually-hidden">Language / भाषा</span><select aria-label="Language / भाषा" className="form-select form-select-sm language-picker" value={language} onChange={(event) => changeLanguage(event.target.value)}><option value="hi">हिन्दी</option><option value="en">English</option></select></label>
-      <div className="user-info"><strong>{user?.name}</strong><small>{language === 'hi' ? ({ ADMIN: 'प्रशासक', MANAGER: 'प्रबंधक', STAFF: 'कर्मचारी' }[user?.role] || user?.role) : user?.role}</small></div>
-      <Button variant="outline-secondary" size="sm" onClick={handleLogout} className="logout-button">{language === 'hi' ? 'लॉग आउट' : 'Logout'}</Button>
-    </div>
-  </header>;
+  return (
+    <header className="app-header glass-panel">
+      <div className="header-left">
+        <button type="button" className="mobile-menu-button" aria-label="Open navigation" onClick={onMenuToggle}>
+          <span /><span /><span />
+        </button>
+        <div className="header-title">
+          <h5 className="mb-0">
+            {language === 'hi' ? 'नमस्ते' : 'Welcome'}, {user?.name || (language === 'hi' ? 'जी' : 'there')} 👋
+          </h5>
+          <small>
+            {language === 'hi'
+              ? 'आज की डेयरी गतिविधियों का सारांश'
+              : 'Here is what is happening on your farm today'}
+          </small>
+        </div>
+      </div>
+      <div className="header-user">
+        <div className="header-date-card glass-card">
+          <span className="header-date-icon">▦</span>
+          <div>
+            <small>{language === 'hi' ? 'आज की तारीख' : "Today's date"}</small>
+            <strong>
+              {today.toLocaleDateString(language === 'hi' ? 'hi-IN' : 'en-IN', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+                weekday: 'long',
+              })}
+            </strong>
+          </div>
+        </div>
+        <label className="language-picker-label">
+          <span className="visually-hidden">Language / भाषा</span>
+          <select
+            aria-label="Language / भाषा"
+            className="form-select form-select-sm language-picker"
+            value={language}
+            onChange={(event) => changeLanguage(event.target.value)}
+          >
+            <option value="hi">हिन्दी</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <div className="user-info glass-card">
+          <strong>{user?.name}</strong>
+          <small>
+            {language === 'hi'
+              ? ({ ADMIN: 'प्रशासक', MANAGER: 'प्रबंधक', STAFF: 'कर्मचारी' }[user?.role] || user?.role)
+              : user?.role}
+          </small>
+        </div>
+        <Button variant="outline-secondary" size="sm" onClick={handleLogout} className="logout-button">
+          {language === 'hi' ? 'लॉग आउट' : 'Logout'}
+        </Button>
+      </div>
+    </header>
+  );
 }

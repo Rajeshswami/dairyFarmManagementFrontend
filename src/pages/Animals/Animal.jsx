@@ -176,7 +176,7 @@ export default function Animals() {
   };
 
   return (
-    <div className="animal-phase9">
+    <div className="animal-phase9 interactive-module">
 
       {/* Header */}
       <div className="d-flex justify-content-between align-items-center mb-4">

@@ -104,8 +104,8 @@ function Payments() {
     setNotice(hi ? 'भुगतान रिकॉर्ड अपडेट हो गया।' : 'Payment records updated.');
   };
 
-  return <div className="farmer-payments-page">
-    <section className="farmer-payment-hero">
+  return <div className="farmer-payments-page interactive-module">
+    <section className="farmer-payment-hero glass-panel">
       <div>
         <span className="farmer-eyebrow">{hi ? 'डेयरी का हिसाब' : 'FARM ACCOUNTS'}</span>
         <h1>{hi ? 'पैसे जमा करें' : 'Collect payment'}</h1>

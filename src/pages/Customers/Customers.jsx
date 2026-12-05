@@ -508,7 +508,7 @@ export default function Customers() {
 
   if (selectedCustomer) {
     return (
-      <div className="customer-phase8">
+      <div className="customer-phase8 interactive-module">
         {/* Header */}
         <div className="page-heading">
           <div>
@@ -829,7 +829,7 @@ export default function Customers() {
   // ---------------------------------------------------------
 
   return (
-    <div className="customer-phase8">
+    <div className="customer-phase8 interactive-module">
       {/* Heading */}
       <div className="page-heading">
         <div>

@@ -29,7 +29,7 @@ export default function Layout() {
   }, [sidebarOpen]);
 
   return (
-    <div className="app-layout">
+    <div className="app-layout interactive-shell">
       <Sidebar isOpen={sidebarOpen} onClose={closeSidebar} />
 
       {sidebarOpen && (
@@ -44,7 +44,7 @@ export default function Layout() {
       <div className="main-area">
         <Header onMenuToggle={() => setSidebarOpen((open) => !open)} />
 
-        <main className="page-content">
+        <main className="page-content ix-enter">
           <Outlet />
         </main>
       </div>

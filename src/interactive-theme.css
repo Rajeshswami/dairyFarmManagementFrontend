@@ -1,0 +1,503 @@
+/* Interactive dairy UI — glass depth + ePathshala-style tiles */
+
+:root {
+  --ix-forest: #0b4632;
+  --ix-forest-deep: #073b2b;
+  --ix-cream: #fff1c5;
+  --ix-canvas: #f3f7f4;
+  --ix-ink: #15281f;
+  --ix-muted: #6e7f74;
+  --ix-line: rgba(11, 70, 50, 0.12);
+  --ix-glass: rgba(255, 255, 255, 0.72);
+  --ix-glass-strong: rgba(255, 255, 255, 0.88);
+  --ix-shadow: 0 14px 40px rgba(11, 70, 50, 0.1);
+  --ix-shadow-lift: 0 22px 48px rgba(11, 70, 50, 0.16);
+  --ix-radius: 20px;
+  --ix-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Atmosphere */
+.app-layout {
+  background:
+    radial-gradient(900px 420px at 8% -10%, rgba(255, 241, 197, 0.45), transparent 55%),
+    radial-gradient(800px 480px at 100% 0%, rgba(11, 70, 50, 0.08), transparent 50%),
+    var(--ix-canvas) !important;
+}
+
+.main-area {
+  background: transparent !important;
+}
+
+.page-content {
+  position: relative;
+  background:
+    radial-gradient(700px 280px at 90% 0%, rgba(234, 242, 238, 0.9), transparent 60%),
+    transparent !important;
+}
+
+/* Glass surfaces */
+.glass-panel,
+.glass-card,
+.app-header,
+.dashboard-period-card,
+.dashboard-finance-card,
+.page-hero,
+.farmer-payment-hero,
+.mp-hero,
+.modal-content,
+.card.glass-card {
+  background: var(--ix-glass) !important;
+  border: 1px solid var(--ix-line) !important;
+  box-shadow: var(--ix-shadow) !important;
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+}
+
+.glass-panel {
+  border-radius: var(--ix-radius);
+  padding: 1.1rem 1.25rem;
+}
+
+.glass-card {
+  border-radius: var(--ix-radius);
+}
+
+/* Interactive tiles (ePathshala-style) */
+.interactive-tile,
+.dashboard-stat-card,
+.dashboard-quick-card,
+.dashboard-finance-card,
+.sidebar-link,
+.epath-tile {
+  transition:
+    transform 0.28s var(--ix-ease),
+    box-shadow 0.28s var(--ix-ease),
+    background 0.2s ease,
+    border-color 0.2s ease;
+  will-change: transform;
+}
+
+.interactive-tile:hover,
+.dashboard-stat-card:hover,
+.dashboard-quick-card:hover,
+.dashboard-finance-card:hover,
+.epath-tile:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: var(--ix-shadow-lift) !important;
+}
+
+.interactive-tile:active,
+.dashboard-quick-card:active,
+.epath-tile:active {
+  transform: translateY(-2px) scale(0.99);
+}
+
+/* Entrance motion */
+@keyframes ix-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ix-enter,
+.dashboard-stat-card,
+.dashboard-quick-card,
+.dashboard-finance-card,
+.dashboard-welcome,
+.dashboard-period-card {
+  animation: ix-fade-up 0.55s var(--ix-ease) both;
+}
+
+.dashboard-stat-card:nth-child(1) { animation-delay: 0.04s; }
+.dashboard-stat-card:nth-child(2) { animation-delay: 0.08s; }
+.dashboard-stat-card:nth-child(3) { animation-delay: 0.12s; }
+.dashboard-stat-card:nth-child(4) { animation-delay: 0.16s; }
+.dashboard-stat-card:nth-child(5) { animation-delay: 0.2s; }
+.dashboard-quick-card:nth-child(1) { animation-delay: 0.1s; }
+.dashboard-quick-card:nth-child(2) { animation-delay: 0.14s; }
+.dashboard-quick-card:nth-child(3) { animation-delay: 0.18s; }
+.dashboard-quick-card:nth-child(4) { animation-delay: 0.22s; }
+.dashboard-quick-card:nth-child(5) { animation-delay: 0.26s; }
+.dashboard-quick-card:nth-child(6) { animation-delay: 0.3s; }
+
+@keyframes ix-pulse-soft {
+  0%, 100% { box-shadow: 0 8px 20px rgba(30, 62, 45, 0.08); }
+  50% { box-shadow: 0 12px 28px rgba(11, 70, 50, 0.18); }
+}
+
+.dashboard-stat-card.tone-butter {
+  animation:
+    ix-fade-up 0.55s var(--ix-ease) 0.12s both,
+    ix-pulse-soft 3.2s ease-in-out 0.8s infinite;
+}
+
+/* Shell upgrades */
+.sidebar {
+  background:
+    linear-gradient(175deg, rgba(11, 70, 50, 0.96) 0%, rgba(7, 59, 43, 0.98) 55%, #062f23 100%) !important;
+  box-shadow: 12px 0 40px rgba(6, 49, 34, 0.18) !important;
+  backdrop-filter: blur(8px);
+}
+
+.sidebar-link:hover {
+  transform: translateX(4px) scale(1.01);
+}
+
+.sidebar-link.active {
+  transform: translateX(2px);
+}
+
+.sidebar-farm-note {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s var(--ix-ease), background 0.2s ease;
+}
+
+.sidebar-farm-note:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+.app-header {
+  border-radius: 0 0 18px 18px;
+  margin: 0 10px;
+  width: calc(100% - 20px);
+  background: var(--ix-glass-strong) !important;
+}
+
+.header-date-card,
+.user-info,
+.language-picker,
+.logout-button {
+  transition: transform 0.2s var(--ix-ease), box-shadow 0.2s ease;
+}
+
+.header-date-card:hover,
+.user-info:hover,
+.logout-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(11, 70, 50, 0.08);
+}
+
+/* Dashboard glass + tile enhancements */
+.dashboard-welcome {
+  padding: 0.4rem 0.2rem 1.4rem;
+}
+
+.dashboard-welcome h1 {
+  font-family: Fraunces, Georgia, serif !important;
+}
+
+.dashboard-period-card {
+  background: var(--ix-glass-strong) !important;
+  backdrop-filter: blur(12px);
+}
+
+.dashboard-stat-card {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.08) 48%,
+    transparent 100%
+  );
+  background-blend-mode: soft-light;
+  cursor: default;
+}
+
+.dashboard-quick-card {
+  min-height: 138px !important;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background-image: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  backdrop-filter: blur(8px);
+}
+
+.dashboard-quick-card strong {
+  font-size: 13px !important;
+  line-height: 1.35;
+}
+
+.dashboard-finance-card {
+  background: var(--ix-glass-strong) !important;
+  backdrop-filter: blur(12px);
+}
+
+/* Shared page chrome */
+.page-hero,
+.farmer-payment-hero,
+.mp-hero {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.15rem;
+  padding: 1.15rem 1.25rem !important;
+  border-radius: 22px !important;
+  background:
+    linear-gradient(120deg, rgba(255, 248, 229, 0.85) 0%, rgba(255, 255, 255, 0.7) 52%, rgba(240, 246, 241, 0.75) 100%) !important;
+}
+
+.page-hero::after,
+.farmer-payment-hero::after,
+.mp-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -10% -40% 40%;
+  height: 70%;
+  background: radial-gradient(circle, rgba(11, 70, 50, 0.08), transparent 65%);
+  pointer-events: none;
+}
+
+.epath-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+.epath-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 110px;
+  padding: 1rem;
+  border-radius: 18px;
+  text-decoration: none;
+  color: var(--ix-ink);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.7), rgba(234, 242, 238, 0.55));
+  box-shadow: var(--ix-shadow);
+  backdrop-filter: blur(10px);
+}
+
+.epath-tile:hover {
+  color: var(--ix-forest-deep);
+  text-decoration: none;
+}
+
+.epath-tile-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 1.25rem;
+  box-shadow: 0 4px 12px rgba(11, 70, 50, 0.08);
+}
+
+.epath-tile strong {
+  font-size: 0.92rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.table-responsive,
+.card {
+  transition: box-shadow 0.25s var(--ix-ease), transform 0.25s var(--ix-ease);
+}
+
+.table-responsive.glass-card,
+.card.glass-card {
+  overflow: hidden;
+}
+
+.table tbody tr {
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.table tbody tr:hover {
+  background: rgba(243, 248, 244, 0.95) !important;
+}
+
+.btn,
+.form-control,
+.form-select {
+  transition: transform 0.18s var(--ix-ease), box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.modal-content {
+  overflow: hidden;
+  border-radius: 22px !important;
+}
+
+.modal-header {
+  background: rgba(247, 249, 246, 0.9) !important;
+  backdrop-filter: blur(8px);
+}
+
+/* Login alignment */
+.login-form-shell {
+  background: var(--ix-glass-strong) !important;
+  backdrop-filter: blur(16px) saturate(1.2) !important;
+  animation: ix-fade-up 0.6s var(--ix-ease) both;
+}
+
+.login-brand-panel {
+  animation: ix-fade-up 0.65s var(--ix-ease) both;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .interactive-tile,
+  .dashboard-stat-card,
+  .dashboard-quick-card,
+  .dashboard-finance-card,
+  .sidebar-link,
+  .epath-tile,
+  .btn,
+  .header-date-card,
+  .user-info,
+  .logout-button {
+    transition: none !important;
+  }
+
+  .ix-enter,
+  .dashboard-stat-card,
+  .dashboard-quick-card,
+  .dashboard-finance-card,
+  .dashboard-welcome,
+  .dashboard-period-card,
+  .login-form-shell,
+  .login-brand-panel,
+  .dashboard-stat-card.tone-butter {
+    animation: none !important;
+  }
+
+  .interactive-tile:hover,
+  .dashboard-stat-card:hover,
+  .dashboard-quick-card:hover,
+  .dashboard-finance-card:hover,
+  .epath-tile:hover,
+  .sidebar-link:hover {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .app-header {
+    margin: 0;
+    width: 100%;
+    border-radius: 0;
+  }
+}
+
+/* ===== Full-app module chrome (existing page classes) ===== */
+.page-content .card,
+.page-content .filter-card,
+.page-content .mp-filter-card,
+.page-content .mp-table-card,
+.page-content .farmer-payment-card,
+.page-content .farmer-reports-card,
+.page-content .voice-console,
+.page-content .voice-history-card,
+.page-content .voice-examples-card,
+.page-content .billing-table-card,
+.page-content .state-panel {
+  background: var(--ix-glass-strong) !important;
+  border: 1px solid var(--ix-line) !important;
+  box-shadow: var(--ix-shadow) !important;
+  backdrop-filter: blur(12px) saturate(1.1);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  transition: transform 0.25s var(--ix-ease), box-shadow 0.25s var(--ix-ease);
+}
+
+.page-content .card:hover,
+.page-content .filter-card:hover,
+.page-content .mp-filter-card:hover,
+.page-content .farmer-payment-card:hover,
+.page-content .farmer-reports-card:hover,
+.page-content .voice-console:hover,
+.page-content .voice-examples-card:hover {
+  box-shadow: var(--ix-shadow-lift) !important;
+}
+
+.page-hero,
+.mp-hero,
+.farmer-delivery-hero,
+.farmer-payment-hero,
+.farmer-reports-hero,
+.voice-hero,
+.billing-hero {
+  background:
+    linear-gradient(120deg, rgba(255, 248, 229, 0.88) 0%, rgba(255, 255, 255, 0.78) 55%, rgba(234, 242, 238, 0.82) 100%) !important;
+  border: 1px solid var(--ix-line) !important;
+  box-shadow: var(--ix-shadow) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: ix-fade-up 0.5s var(--ix-ease) both;
+}
+
+.customer-overview-card,
+.mp-summary-card,
+.farmer-summary-card,
+.farmer-report-summary-card,
+.billing-metric-grid > * {
+  transition: transform 0.28s var(--ix-ease), box-shadow 0.28s var(--ix-ease);
+  cursor: default;
+}
+
+.customer-overview-card:hover,
+.mp-summary-card:hover,
+.farmer-summary-card:hover,
+.farmer-report-summary-card:hover,
+.billing-metric-grid > *:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: var(--ix-shadow-lift) !important;
+}
+
+.farmer-report-tab,
+.voice-example,
+.farmer-quick-quantities button,
+.animal-add-btn,
+.billing-toolbar .btn {
+  transition: transform 0.22s var(--ix-ease), box-shadow 0.22s ease, background 0.2s ease;
+}
+
+.farmer-report-tab:hover,
+.voice-example:hover,
+.farmer-quick-quantities button:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 22px rgba(11, 70, 50, 0.12);
+}
+
+.voice-orb {
+  transition: transform 0.28s var(--ix-ease), box-shadow 0.28s ease !important;
+}
+
+.voice-orb:hover {
+  transform: scale(1.05);
+}
+
+.voice-example {
+  border-radius: 16px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customer-overview-card:hover,
+  .mp-summary-card:hover,
+  .farmer-summary-card:hover,
+  .farmer-report-summary-card:hover,
+  .billing-metric-grid > *:hover,
+  .farmer-report-tab:hover,
+  .voice-example:hover,
+  .farmer-quick-quantities button:hover,
+  .voice-orb:hover {
+    transform: none !important;
+  }
+}

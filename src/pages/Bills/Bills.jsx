@@ -102,8 +102,8 @@ export default function Bills() {
     liters: Number(summary.totalMilkLiters || 0),
   };
 
-  return <div className="billing-page">
-    <section className="page-hero billing-hero">
+  return <div className="billing-page interactive-module">
+    <section className="page-hero billing-hero glass-panel">
       <div className="page-hero-copy">
         <span className="eyebrow">FARM FINANCE</span>
         <h1>मासिक बिलिंग <span className="billing-title-en">/ Monthly Billing</span></h1>

@@ -115,11 +115,27 @@
   width: 100%;
   max-width: 26rem;
   padding: clamp(1.5rem, 3vw, 2.25rem);
-  border: 1px solid #E3EAE5;
+  border: 1px solid rgba(11, 70, 50, 0.12);
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 22px 60px rgba(11, 70, 50, 0.1);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 22px 60px rgba(11, 70, 50, 0.12);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.login-form-shell:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 28px 70px rgba(11, 70, 50, 0.16);
+}
+
+.login-submit {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.login-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(11, 70, 50, 0.22);
 }
 
 .login-form-heading {
