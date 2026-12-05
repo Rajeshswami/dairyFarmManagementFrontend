@@ -1,65 +1,38 @@
 import { useState } from 'react';
 
-import {
-  Alert,
-  Button,
-  Card,
-  Form,
-} from 'react-bootstrap';
+import { Alert, Button, Form } from 'react-bootstrap';
+import { Navigate, useNavigate } from 'react-router-dom';
 
-import {
-  Navigate,
-  useNavigate,
-} from 'react-router-dom';
-
+import BrandMark from '../../components/BrandMark';
 import { useAuth } from '../../context/AuthContext';
 
 export default function Login() {
-  const {
-    login,
-    isAuthenticated,
-  } = useAuth();
-
+  const { login, isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   if (isAuthenticated) {
-    return (
-      <Navigate
-        to="/"
-        replace
-      />
-    );
+    return <Navigate to="/" replace />;
   }
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-
     setError('');
     setLoading(true);
 
     try {
-      await login(
-        email,
-        password
-      );
-
-      navigate('/', {
-        replace: true,
-      });
-    } catch (error) {
-      const message =
-        error.response?.data?.message;
-
+      await login(email, password);
+      navigate('/', { replace: true });
+    } catch (err) {
+      const message = err.response?.data?.message;
       setError(
         Array.isArray(message)
           ? message.join(', ')
-          : message || 'Login failed'
+          : message || 'Login failed',
       );
     } finally {
       setLoading(false);
@@ -67,76 +40,69 @@ export default function Login() {
   };
 
   return (
-    <div className="login-page">
-      <Card className="login-card shadow">
-        <Card.Body className="p-4">
-          <div className="text-center mb-4">
-            <h3>
-              Dairy Farm Management
-            </h3>
+    <div className="login-page login-page--branded">
+      <section className="login-brand-panel" aria-label="मेरी डेयरी">
+        <div className="login-brand-glow" aria-hidden="true" />
+        <div className="login-brand-content">
+          <BrandMark className="login-mark" />
+          <p className="login-brand-kicker">Farm operations</p>
+          <h1 className="login-brand-title">मेरी डेयरी</h1>
+          <p className="login-brand-copy">
+            दूध उत्पादन, डिलीवरी, ग्राहक, बिल और भुगतान — सब एक साफ़ जगह पर।
+          </p>
+          <ul className="login-brand-points">
+            <li>Daily milk & delivery records</li>
+            <li>Clear monthly billing</li>
+            <li>Voice-ready farm workflows</li>
+          </ul>
+        </div>
+      </section>
 
-            <p className="text-muted mb-0">
-              Sign in to continue
-            </p>
+      <section className="login-form-panel">
+        <div className="login-form-shell">
+          <div className="login-form-heading">
+            <BrandMark className="login-form-mark" />
+            <h2>Welcome back</h2>
+            <p>Sign in to continue managing your dairy.</p>
           </div>
 
-          {error && (
-            <Alert variant="danger">
-              {error}
-            </Alert>
-          )}
+          {error && <Alert variant="danger">{error}</Alert>}
 
-          <Form
-            onSubmit={handleSubmit}
-          >
-            <Form.Group className="mb-3">
-              <Form.Label>
-                Email
-              </Form.Label>
-
+          <Form className="login-form" onSubmit={handleSubmit}>
+            <Form.Group className="mb-3" controlId="login-email">
+              <Form.Label>Email</Form.Label>
               <Form.Control
                 type="email"
                 value={email}
-                onChange={(event) =>
-                  setEmail(
-                    event.target.value
-                  )
-                }
-                placeholder="Enter email"
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="you@farm.com"
+                autoComplete="username"
                 required
               />
             </Form.Group>
 
-            <Form.Group className="mb-4">
-              <Form.Label>
-                Password
-              </Form.Label>
-
+            <Form.Group className="mb-4" controlId="login-password">
+              <Form.Label>Password</Form.Label>
               <Form.Control
                 type="password"
                 value={password}
-                onChange={(event) =>
-                  setPassword(
-                    event.target.value
-                  )
-                }
+                onChange={(event) => setPassword(event.target.value)}
                 placeholder="Enter password"
+                autoComplete="current-password"
                 required
               />
             </Form.Group>
 
             <Button
               type="submit"
-              className="w-100"
+              className="w-100 login-submit"
               disabled={loading}
             >
-              {loading
-                ? 'Signing in...'
-                : 'Sign In'}
+              {loading ? 'Signing in…' : 'Sign In'}
             </Button>
           </Form>
-        </Card.Body>
-      </Card>
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,0 +1,198 @@
+/* Branded login — Modern Organic palette */
+.login-page--branded {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  padding: 0 !important;
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(255, 241, 197, 0.55), transparent 55%),
+    radial-gradient(900px 500px at 90% 80%, rgba(11, 70, 50, 0.08), transparent 50%),
+    #F7F9F6 !important;
+}
+
+.login-brand-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 4.5rem);
+  color: #fff;
+  background:
+    linear-gradient(155deg, #0B4632 0%, #145A40 48%, #0B4632 100%);
+  overflow: hidden;
+}
+
+.login-brand-glow {
+  position: absolute;
+  inset: auto -20% -30% 20%;
+  height: 70%;
+  background: radial-gradient(circle, rgba(255, 241, 197, 0.28), transparent 65%);
+  pointer-events: none;
+}
+
+.login-brand-content {
+  position: relative;
+  z-index: 1;
+  max-width: 28rem;
+}
+
+.login-mark {
+  width: 4.25rem;
+  height: 4.25rem;
+  color: #FFF1C5;
+  margin-bottom: 1.5rem;
+}
+
+.login-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.login-brand-kicker {
+  margin: 0 0 0.65rem;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #D1E0D7;
+}
+
+.login-brand-title {
+  margin: 0 0 1rem;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.login-brand-copy {
+  margin: 0 0 1.75rem;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: #D8E6DE;
+}
+
+.login-brand-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 0.95rem;
+  color: #EAF2EE;
+}
+
+.login-brand-points li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.login-brand-points li::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: #FFF1C5;
+  flex: 0 0 auto;
+}
+
+.login-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.login-form-shell {
+  width: 100%;
+  max-width: 26rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid #E3EAE5;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 22px 60px rgba(11, 70, 50, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+.login-form-heading {
+  margin-bottom: 1.5rem;
+}
+
+.login-form-mark {
+  width: 2.75rem;
+  height: 2.75rem;
+  color: #0B4632;
+  margin-bottom: 1rem;
+}
+
+.login-form-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.login-form-heading h2 {
+  margin: 0 0 0.35rem;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #0B4632;
+}
+
+.login-form-heading p {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: #718078;
+}
+
+.login-form .form-label {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.login-form .form-control {
+  min-height: 2.85rem;
+  padding: 0.7rem 0.95rem;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.login-submit {
+  min-height: 2.95rem;
+  border-radius: 12px !important;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 900px) {
+  .login-page--branded {
+    grid-template-columns: 1fr;
+  }
+
+  .login-brand-panel {
+    min-height: 42vh;
+    padding: 2rem 1.5rem 2.5rem;
+  }
+
+  .login-brand-points {
+    display: none;
+  }
+
+  .login-form-panel {
+    padding: 1.25rem 1rem 2rem;
+    margin-top: -1.5rem;
+  }
+
+  .login-form-shell {
+    box-shadow: 0 16px 40px rgba(11, 70, 50, 0.12);
+  }
+}
