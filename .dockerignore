@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.cursor
+.env
+.env.*
+!.env.example
+*.md
+.DS_Store
+.netlify
+coverage
+design-qa.html
